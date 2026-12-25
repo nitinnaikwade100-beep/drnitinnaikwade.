@@ -441,8 +441,165 @@ export const conditionPages: Record<string, ConditionPage> = {
     related: [
       { label: 'Minimally invasive spine surgery: what to expect', path: '/patient-education/minimally-invasive-spine-surgery' },
       { label: 'Book a video consultation', path: '/video-consultation' },
-      { label: 'About Dr. Nitin Naikwade', path: '/about' },
+      { label: 'About Dr. Nitin Naikwade', path: '/doctors/dr-nitin-naikwade' },
       { label: 'All conditions treated', path: '/conditions' },
+    ],
+  },
+  'epilepsy-surgery': {
+    slug: 'epilepsy-surgery',
+    h1: 'Epilepsy Surgery in Mumbai',
+    intro: [
+      'Epilepsy is a condition in which abnormal electrical activity in the brain causes recurrent seizures. For most people, anti-seizure medicines control seizures well. But when seizures continue despite two or more appropriate medicines tried at adequate doses — called drug-resistant epilepsy — surgery can be a life-changing option that many families are never told about.',
+      'Dr. Ashvini Mahamuni (Naikwade) specialises in epilepsy surgery, along with cerebrovascular, pediatric and microvascular neurosurgery. Her approach starts with a careful pre-surgical evaluation to find exactly where seizures begin, because the goal is precise: remove or disconnect the seizure focus while protecting memory, language, vision and movement.',
+    ],
+    symptoms: [
+      'Seizures continuing despite regular anti-seizure medication',
+      'Episodes of staring, unresponsiveness or lip-smacking (focal seizures, often from the temporal lobe)',
+      'A rising sensation in the stomach, déjà vu, or sudden fear before a seizure (aura)',
+      'Jerking of one limb, or convulsions with loss of consciousness',
+      'Seizures causing falls, injuries, or affecting school, work, driving and independence',
+      'A known brain lesion on MRI — tumour, scar (gliosis), cavernoma or hippocampal sclerosis — with seizures',
+    ],
+    diagnosis: [
+      'Detailed seizure history and review of every medicine tried, its dose and response.',
+      'MRI brain with an epilepsy protocol to look for hippocampal sclerosis, cortical dysplasia, tumour or scar.',
+      'EEG and video-EEG monitoring to record seizures and localise where they start.',
+      'Neuropsychological testing, and in selected cases PET/SPECT or invasive EEG, to map memory and language before any surgery.',
+      'Joint discussion with neurology — epilepsy surgery is always a team decision.',
+    ],
+    treatments: [
+      {
+        title: 'Resective Surgery (e.g. Temporal Lobectomy)',
+        desc: 'When seizures arise from one well-defined area — most commonly the temporal lobe in hippocampal sclerosis — removing that focus can stop seizures completely in a majority of carefully selected patients. Surgery is planned around memory and language mapping.',
+      },
+      {
+        title: 'Lesionectomy',
+        desc: 'Removal of a seizure-causing lesion such as a low-grade tumour, cavernoma or area of cortical dysplasia, together with the surrounding epileptogenic tissue where safe.',
+      },
+      {
+        title: 'Disconnection Procedures',
+        desc: 'For seizures spreading from one hemisphere or arising from areas that cannot be removed, procedures such as corpus callosotomy or hemispheric disconnection reduce seizure spread and severity, especially in children.',
+      },
+      {
+        title: 'Vagus Nerve Stimulation (VNS)',
+        desc: 'A small device implanted under the skin of the chest sends gentle pulses to the vagus nerve, reducing seizure frequency in patients who are not candidates for resective surgery.',
+      },
+      {
+        title: 'Medicine Optimisation & Follow-up',
+        desc: 'Not everyone needs surgery. Sometimes the right step is rationalising medicines, treating triggers, and structured follow-up — with surgery reconsidered if seizures remain uncontrolled.',
+      },
+    ],
+    whenToConsult: [
+      'Seizures continue after two appropriate anti-seizure medicines — this is the point at which guidelines recommend epilepsy-surgery evaluation, not after years of adding medicines.',
+      'Your MRI shows a lesion that could be causing seizures.',
+      'Seizures are affecting your child’s development, schooling or safety.',
+      'You want a second opinion on whether surgery could help you or your family member.',
+      'Immediately as an emergency if a seizure lasts more than 5 minutes, repeats without regaining consciousness, or causes injury — call 112.',
+    ],
+    marathi:
+      'अपस्मार (फिट्स) औषधांनी नियंत्रणात येत नसतील, तर शस्त्रक्रिया हा प्रभावी पर्याय असू शकतो. मेंदूच्या ज्या भागातून फिट्स सुरू होतात तो भाग अचूक शोधून काढल्यास अनेक रुग्ण फिट्समुक्त होतात. दोन औषधे वापरूनही फिट्स येत असतील तर उशीर न करता तज्ज्ञांचा सल्ला घ्या.',
+    faqs: [
+      {
+        q: 'When should epilepsy surgery be considered?',
+        a: 'When seizures continue despite two appropriately chosen anti-seizure medicines at adequate doses. At that point, the chance that a third medicine will fully control seizures is low, and a surgical evaluation should be offered — earlier evaluation generally means better outcomes, especially in children.',
+      },
+      {
+        q: 'Can surgery stop seizures completely?',
+        a: 'In well-selected patients, such as temporal lobe epilepsy with hippocampal sclerosis, a majority become seizure-free after surgery. Results depend on the cause, location and completeness of evaluation. No outcome can be guaranteed, which is why the pre-surgical workup is so detailed.',
+      },
+      {
+        q: 'Is epilepsy surgery risky for memory or speech?',
+        a: 'The evaluation specifically maps memory and language areas so surgery avoids them. Risks and expected benefits for your case are discussed in detail before any decision, and surgery is advised only when benefit clearly outweighs risk.',
+      },
+      {
+        q: 'Can I consult from outside Mumbai?',
+        a: 'Yes. Video consultations are available across India by prior appointment. Share your MRI, EEG reports and medicine history on WhatsApp before the call so the discussion is specific to your case.',
+      },
+    ],
+    related: [
+      { label: 'About Dr. Ashvini Mahamuni (Naikwade)', path: '/doctors/dr-ashvini-mahamuni' },
+      { label: 'Pediatric neurosurgery', path: '/pediatric-neurosurgery' },
+      { label: 'Brain haemorrhage care', path: '/brain-haemorrhage' },
+      { label: 'Book a video consultation', path: '/video-consultation' },
+    ],
+  },
+  'pediatric-neurosurgery': {
+    slug: 'pediatric-neurosurgery',
+    h1: 'Pediatric Neurosurgery in Mumbai',
+    intro: [
+      'Pediatric neurosurgery deals with brain and spine conditions in infants and children — hydrocephalus (excess fluid in the brain), brain and spinal tumours, congenital conditions such as spina bifida and craniosynostosis, epilepsy, head injury, and vascular conditions. Children are not small adults: their brains are developing, and treatment decisions must protect growth, learning and future independence.',
+      'Dr. Ashvini Mahamuni (Naikwade) specialises in pediatric neurosurgery along with epilepsy, cerebrovascular and microvascular neurosurgery. Her philosophy is simple: neurosurgery is not just about operating on the brain, but about restoring thought, function, and hope — for a child, that means protecting the whole future ahead of them.',
+    ],
+    symptoms: [
+      'Rapidly increasing head size, bulging soft spot (fontanelle), vomiting or unusual sleepiness in an infant — possible hydrocephalus',
+      'Seizures in a child, especially with developmental delay or regression',
+      'Persistent headache with early-morning vomiting, vision changes or imbalance',
+      'Weakness, stiffness or change in walking; loss of previously learned skills',
+      'A swelling on the back or head present since birth (spina bifida, encephalocele)',
+      'Abnormal head shape in an infant (possible craniosynostosis)',
+      'Head injury with vomiting, drowsiness, seizure or unequal pupils — emergency',
+    ],
+    diagnosis: [
+      'Detailed history and developmental assessment with the parents.',
+      'MRI brain/spine — the mainstay for tumours, hydrocephalus and congenital conditions; ultrasound through the fontanelle in young infants.',
+      'CT scan in emergencies such as head injury or acute hydrocephalus.',
+      'EEG when seizures are part of the picture, and eye examination for pressure signs.',
+      'Discussion with pediatric neurology, pediatric anaesthesia and other specialists as a team.',
+    ],
+    treatments: [
+      {
+        title: 'Hydrocephalus Treatment (Shunt / ETV)',
+        desc: 'Excess cerebrospinal fluid is diverted with a ventriculoperitoneal (VP) shunt, or an internal bypass is created endoscopically (endoscopic third ventriculostomy) in suitable children — relieving pressure and protecting brain development.',
+      },
+      {
+        title: 'Brain & Spinal Tumour Surgery',
+        desc: 'Microsurgical removal of tumours with the goal of maximum safe resection, planned around the child’s age, tumour location and function. Tissue diagnosis then guides further treatment with pediatric oncology.',
+      },
+      {
+        title: 'Congenital Condition Surgery',
+        desc: 'Repair of spina bifida and related conditions, and surgery for craniosynostosis to allow normal brain growth and head shape, timed carefully in infancy.',
+      },
+      {
+        title: 'Pediatric Epilepsy Surgery',
+        desc: 'For children whose seizures do not respond to medicines, resective or disconnection surgery can stop seizures and protect development — earlier evaluation gives better developmental outcomes.',
+      },
+      {
+        title: 'Head Injury Care',
+        desc: 'Emergency evaluation and surgery when needed for bleeding or swelling after head injury, with close monitoring and family guidance through recovery.',
+      },
+    ],
+    whenToConsult: [
+      'Your baby’s head is growing faster than expected, or the soft spot bulges when calm and upright.',
+      'Your child has seizures that medicines are not controlling.',
+      'A scan has shown a brain/spinal tumour, hydrocephalus or a congenital condition, and you need a clear plan or second opinion.',
+      'Developmental regression — loss of speech, walking or skills your child had already gained.',
+      'Immediately as an emergency after head injury with vomiting, drowsiness or seizure — call 112 or go to the nearest hospital.',
+    ],
+    marathi:
+      'लहान मुलांच्या मेंदू व मणक्याच्या आजारांवर उपचार म्हणजे पेडियाट्रिक न्यूरोसर्जरी. बाळाचे डोके झपाट्याने वाढणे, फिट्स येणे, शिकलेली कौशल्ये विसरणे अशी लक्षणे दिसल्यास उशीर करू नका. लवकर निदान व उपचार झाल्यास मुलाच्या विकासाचे रक्षण करता येते.',
+    faqs: [
+      {
+        q: 'Is brain surgery safe in small children?',
+        a: 'Pediatric neurosurgery is performed with specialised pediatric anaesthesia, magnification and monitoring. Every surgery carries risk, which is discussed honestly with parents, but delaying necessary surgery — for example in hydrocephalus — usually carries greater risk to development.',
+      },
+      {
+        q: 'What is a VP shunt, and will my child need it forever?',
+        a: 'A VP shunt is a thin tube that drains excess fluid from the brain to the abdomen. Some children need it long-term with periodic follow-up; others may later become shunt-independent or be treated with endoscopic surgery. Regular follow-up is essential either way.',
+      },
+      {
+        q: 'My child has epilepsy. When is surgery considered?',
+        a: 'When seizures continue despite two appropriate medicines, a surgical evaluation is recommended. In children, uncontrolled seizures themselves harm development, so early referral matters — do not wait for years of medicine changes.',
+      },
+      {
+        q: 'Can we take a second opinion by video consultation?',
+        a: 'Yes. Video consultations are available across India by prior appointment. Share your child’s scans and reports on WhatsApp before the call, and keep the child’s growth and development history ready.',
+      },
+    ],
+    related: [
+      { label: 'About Dr. Ashvini Mahamuni (Naikwade)', path: '/doctors/dr-ashvini-mahamuni' },
+      { label: 'Epilepsy surgery', path: '/epilepsy-surgery' },
+      { label: 'Brain haemorrhage care', path: '/brain-haemorrhage' },
+      { label: 'Book a video consultation', path: '/video-consultation' },
     ],
   },
 };

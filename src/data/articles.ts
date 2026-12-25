@@ -182,7 +182,7 @@ export const articles: Article[] = [
       },
     ],
     related: [
-      { label: 'About Dr. Nitin Naikwade', path: '/about' },
+      { label: 'About Dr. Nitin Naikwade', path: '/doctors/dr-nitin-naikwade' },
       { label: 'Neuroendovascular surgery', path: '/neuroendovascular-surgery' },
       { label: 'Conditions treated', path: '/conditions' },
     ],

@@ -12,8 +12,8 @@ export default function Conditions() {
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Conditions', path: '/conditions' }]} />
           <SectionHeading
             eyebrow="Brain & Spine Conditions"
-            title="Conditions Treated by Dr. Nitin Naikwade"
-            intro="Neurosurgical and neuroendovascular care in Mumbai for stroke, brain aneurysm, brain haemorrhage, cerebrovascular disorders and complex spine conditions — with video consultation and second opinions across India."
+            title="Conditions Treated by Our Neurosurgical Team"
+            intro="Neurosurgical and neuroendovascular care in Mumbai by Dr. Nitin Naikwade and Dr. Ashvini Mahamuni (Naikwade) — stroke, brain aneurysm, brain haemorrhage, epilepsy, pediatric neurosurgery, cerebrovascular disorders and complex spine conditions, with video consultation and second opinions across India."
           />
           <div className="mb-10 overflow-hidden rounded-3xl bg-navy-950">
             <img
@@ -28,7 +28,7 @@ export default function Conditions() {
           <div className="mb-10">
             <EmergencyBanner />
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {conditions.map((c, i) => (
               <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">
                 <Link

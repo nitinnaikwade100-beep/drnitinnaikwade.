@@ -11,7 +11,9 @@ export interface RouteDef {
 }
 
 const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
+const Doctors = lazy(() => import('./pages/Doctors'));
+const DoctorNitin = lazy(() => import('./pages/DoctorNitin'));
+const DoctorAshvini = lazy(() => import('./pages/DoctorAshvini'));
 const Conditions = lazy(() => import('./pages/Conditions'));
 const ConditionPage = lazy(() => import('./pages/ConditionPage'));
 const PatientEducation = lazy(() => import('./pages/PatientEducation'));
@@ -54,6 +56,16 @@ const conditionMeta: Record<string, { title: string; description: string }> = {
     description:
       'Slip disc, sciatica, spinal stenosis and complex spine disorders: conservative care first, minimally invasive spine surgery when needed. Spine MRI second opinions by video consultation.',
   },
+  'epilepsy-surgery': {
+    title: 'Epilepsy Surgery in Mumbai | Drug-Resistant Epilepsy — Dr. Ashvini Mahamuni (Naikwade)',
+    description:
+      'Epilepsy surgery evaluation in Mumbai by neurosurgeon Dr. Ashvini Mahamuni (Naikwade): resective surgery, lesionectomy, VNS for seizures not controlled by medicines. Video consultation across India.',
+  },
+  'pediatric-neurosurgery': {
+    title: 'Pediatric Neurosurgery in Mumbai | Child Brain & Spine Surgery — Dr. Ashvini Mahamuni (Naikwade)',
+    description:
+      'Pediatric neurosurgery in Mumbai by Dr. Ashvini Mahamuni (Naikwade): hydrocephalus, brain tumours, congenital conditions, pediatric epilepsy and head injury care for infants and children.',
+  },
 };
 
 export const routes: RouteDef[] = [
@@ -66,11 +78,27 @@ export const routes: RouteDef[] = [
     priority: '1.0',
   },
   {
-    path: '/about',
-    title: 'About Dr. Nitin Naikwade | Hybrid Neurosurgeon, Mumbai',
+    path: '/doctors',
+    title: 'Our Doctors | Neurosurgeons in Mumbai — Dr. Nitin Naikwade & Dr. Ashvini Mahamuni (Naikwade)',
+    description:
+      'Meet the husband-wife neurosurgical team in Mumbai: Dr. Nitin Naikwade, hybrid neurosurgeon & neuroendovascular specialist, and Dr. Ashvini Mahamuni (Naikwade), epilepsy, cerebrovascular & pediatric neurosurgeon.',
+    component: Doctors,
+    priority: '0.9',
+  },
+  {
+    path: '/doctors/dr-nitin-naikwade',
+    title: 'Dr. Nitin Naikwade | Hybrid Neurosurgeon, Mumbai',
     description:
       'MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai), Fellowship in Neuroendovascular Intervention under Dr Nitin Dange. Dual-trained in open neurosurgery and endovascular intervention.',
-    component: About,
+    component: DoctorNitin,
+    priority: '0.9',
+  },
+  {
+    path: '/doctors/dr-ashvini-mahamuni',
+    title: 'Dr. Ashvini Mahamuni (Naikwade) | Neurosurgeon — Epilepsy, Cerebrovascular & Pediatric Neurosurgery, Mumbai',
+    description:
+      'MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai). Dr. Ashvini Mahamuni (Naikwade) specialises in epilepsy surgery, cerebrovascular, pediatric and microvascular neurosurgery. Consultations by prior appointment.',
+    component: DoctorAshvini,
     priority: '0.9',
   },
   {

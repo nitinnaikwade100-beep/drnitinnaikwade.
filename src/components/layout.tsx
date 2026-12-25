@@ -192,7 +192,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between gap-4 h-[72px]">
-          <Link to="/" className="flex items-center gap-3 min-w-0">
+          <Link to="/" className="flex items-center gap-3 shrink-0">
             <img src="/logo.png" alt="" width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
             <span className="min-w-0">
               <span className="block font-serif font-semibold text-navy-900 text-lg leading-tight truncate">
@@ -203,7 +203,7 @@ export function Navbar() {
               </span>
             </span>
           </Link>
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-5 text-[15px] font-medium whitespace-nowrap">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm xl:text-[15px] font-medium whitespace-nowrap">
             {navLinks.slice(1).map((link) => (
               <NavLink
                 key={link.path}
@@ -219,7 +219,7 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href={doctor.phoneHref}
-              className="hidden xl:inline-flex items-center gap-2 whitespace-nowrap border border-line hover:border-teal-brand text-navy-900 font-semibold px-4 py-2.5 rounded-full min-h-[48px] text-[15px]"
+              className="hidden 2xl:inline-flex items-center gap-2 whitespace-nowrap border border-line hover:border-teal-brand text-navy-900 font-semibold px-4 py-2.5 rounded-full min-h-[48px] text-[15px]"
             >
               <Phone className="w-4 h-4 text-teal-brand" aria-hidden /> {doctor.phoneDisplay}
             </a>
@@ -319,8 +319,9 @@ export function Footer() {
             Hybrid Neurosurgeon | Neuroendovascular Specialist
           </p>
           <p className="mt-4 text-[15px] leading-relaxed">
-            {doctor.qualifications}. {doctor.fellowship}. Advanced brain, spine and neuroendovascular care in Mumbai,
-            with video consultations across India.
+            {doctor.qualifications}. {doctor.fellowship}. Practising with Dr. Ashvini Mahamuni (Naikwade) — epilepsy,
+            cerebrovascular, pediatric and microvascular neurosurgery. Advanced brain, spine and neuroendovascular
+            care in Mumbai, with video consultations across India.
           </p>
           <div className="mt-5 flex gap-3">
             {[
@@ -354,7 +355,9 @@ export function Footer() {
         <nav aria-label="Quick links">
           <p className="font-semibold text-white mb-4">Quick Links</p>
           <ul className="space-y-2.5 text-[15px]">
-            <li><Link to="/about" className="hover:text-teal-300">About Dr. Nitin Naikwade</Link></li>
+            <li><Link to="/doctors" className="hover:text-teal-300">Our Doctors</Link></li>
+            <li><Link to="/doctors/dr-nitin-naikwade" className="hover:text-teal-300">Dr. Nitin Naikwade</Link></li>
+            <li><Link to="/doctors/dr-ashvini-mahamuni" className="hover:text-teal-300">Dr. Ashvini Mahamuni (Naikwade)</Link></li>
             <li><Link to="/book-appointment" className="hover:text-teal-300">Book an Appointment</Link></li>
             <li><Link to="/video-consultation" className="hover:text-teal-300">Online Video Consultation</Link></li>
             <li><Link to="/videos" className="hover:text-teal-300">Latest Videos & Reels</Link></li>

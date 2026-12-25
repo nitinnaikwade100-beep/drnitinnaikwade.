@@ -4,6 +4,7 @@ import { doctor, conditions, treatments, reels, expertiseAreas } from '../data/s
 import { articles } from '../data/articles';
 import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
 import { Reveal, VesselCanvas } from '../components/effects';
+import { DoctorCards } from '../components/doctors';
 
 const homeFaqs = [
   {
@@ -49,6 +50,13 @@ export default function Home() {
               <span className="font-serif font-semibold text-white text-xl">{doctor.name}</span>
               <span className="block text-teal-300 font-medium mt-1">{doctor.title}</span>
               <span className="block text-navy-100 mt-1">{doctor.qualifications} · {doctor.fellowship}</span>
+              <span className="block text-navy-100 mt-3">
+                Practising with{' '}
+                <Link to="/doctors/dr-ashvini-mahamuni" className="font-semibold text-white underline decoration-teal-300 underline-offset-4 hover:text-teal-300">
+                  Dr. Ashvini Mahamuni (Naikwade)
+                </Link>{' '}
+                — epilepsy, cerebrovascular &amp; pediatric neurosurgery.
+              </span>
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
@@ -100,7 +108,7 @@ export default function Home() {
                 <p className="text-muted mt-1">{doctor.training}</p>
               </div>
             </div>
-            <Link to="/about" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2">
+            <Link to="/doctors/dr-nitin-naikwade" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2">
               About Dr. Nitin Naikwade <ArrowRight className="w-5 h-5" aria-hidden />
             </Link>
           </div>
@@ -117,15 +125,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONDITIONS */}
+      {/* OUR DOCTORS */}
       <section className="py-14 sm:py-20 bg-surface">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="Our Doctors"
+            title="A Husband-Wife Neurosurgical Team"
+            intro="Complementary expertise under one roof: hybrid neuroendovascular care, epilepsy surgery, cerebrovascular, pediatric and microvascular neurosurgery — discussed together before any decision."
+          />
+          <DoctorCards />
+        </div>
+      </section>
+
+      {/* CONDITIONS */}
+      <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <SectionHeading
             eyebrow="Conditions Treated"
             title="Brain & Spine Conditions"
             intro="Clear, patient-friendly information on each condition — symptoms, diagnosis, treatment options and when to consult a neurosurgeon."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {conditions.map((c, i) => (
               <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">
                 <Link

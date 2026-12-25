@@ -3,15 +3,21 @@ import { GraduationCap, Stethoscope, Video } from 'lucide-react';
 import { doctor, expertiseAreas } from '../data/site';
 import { Breadcrumbs, CtaBand, SectionHeading, LinkedInCard } from '../components/layout';
 
-export default function About() {
+export default function DoctorNitin() {
   return (
     <>
       <section className="py-10 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'About', path: '/about' }]} />
+          <Breadcrumbs
+            items={[
+              { label: 'Home', path: '/' },
+              { label: 'Our Doctors', path: '/doctors' },
+              { label: 'Dr. Nitin Naikwade', path: '/doctors/dr-nitin-naikwade' },
+            ]}
+          />
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
-              <p className="text-sm font-semibold tracking-[0.14em] uppercase text-teal-brand mb-3">About</p>
+              <p className="text-sm font-semibold tracking-[0.14em] uppercase text-teal-brand mb-3">Hybrid Neurosurgeon</p>
               <h1 className="text-4xl sm:text-5xl font-semibold leading-tight">Dr. Nitin Naikwade</h1>
               <p className="mt-3 text-xl text-teal-dark font-medium">{doctor.title}</p>
               <div className="prose-medical mt-6 text-ink">
@@ -31,6 +37,14 @@ export default function About() {
                   For patients outside Mumbai, he offers video consultations and second opinions across India, daily
                   7–10 PM by prior appointment — so families can understand their reports and options before deciding
                   to travel for treatment.
+                </p>
+                <p>
+                  He practises alongside his wife,{' '}
+                  <Link to="/doctors/dr-ashvini-mahamuni" className="font-semibold text-teal-dark hover:underline underline-offset-4">
+                    Dr. Ashvini Mahamuni (Naikwade)
+                  </Link>
+                  , a neurosurgeon specialising in epilepsy, cerebrovascular, pediatric and microvascular neurosurgery —
+                  together covering the full spectrum of brain, spine and cerebrovascular care.
                 </p>
               </div>
               <div className="mt-8 space-y-4">
@@ -63,8 +77,8 @@ export default function About() {
                       In-person in Mumbai by prior appointment. Video consultation across India, daily 7–10 PM IST,
                       by prior appointment.
                     </p>
-                    <Link to="/book-appointment" className="mt-2 inline-block font-semibold text-teal-dark hover:underline underline-offset-4">
-                      Book an appointment
+                    <Link to="/book-appointment?doctor=nitin" className="mt-2 inline-block font-semibold text-teal-dark hover:underline underline-offset-4">
+                      Book an appointment with Dr. Nitin Naikwade
                     </Link>
                   </div>
                 </div>

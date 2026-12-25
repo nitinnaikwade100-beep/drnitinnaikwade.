@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, CalendarCheck, Video } from 'lucide-react';
 import { conditionPages } from '../data/conditions';
-import { conditions, DISCLAIMER, SITE_URL } from '../data/site';
+import { conditions, conditionDoctors, doctorById, DISCLAIMER, SITE_URL } from '../data/site';
 import { Breadcrumbs, CtaBand, EmergencyBanner, FaqList, JsonLd, faqSchema } from '../components/layout';
 import { Reveal } from '../components/effects';
 import NotFound from './NotFound';
@@ -11,6 +11,10 @@ export default function ConditionPage() {
   const page = slug ? conditionPages[slug] : undefined;
   if (!page) return <NotFound />;
   const summary = conditions.find((c) => c.slug === page.slug);
+  const pageDoctors = (conditionDoctors[page.slug] ?? ['nitin']).map(doctorById);
+  const doctorNames = pageDoctors.map((d) => d.name).join(' & ');
+  const bookPath =
+    pageDoctors.length === 1 ? `/book-appointment?doctor=${pageDoctors[0].id}` : '/book-appointment';
 
   return (
     <>
@@ -22,8 +26,8 @@ export default function ConditionPage() {
           url: `${SITE_URL}/${page.slug}`,
           description: summary?.short,
           about: { '@type': 'MedicalCondition', name: summary?.title },
-          author: { '@id': `${SITE_URL}/#physician` },
-          reviewedBy: { '@id': `${SITE_URL}/#physician` },
+          author: pageDoctors.map((d) => ({ '@id': d.schemaId })),
+          reviewedBy: pageDoctors.map((d) => ({ '@id': d.schemaId })),
           inLanguage: 'en-IN',
           primaryImageOfPage: summary ? `${SITE_URL}${summary.image}` : undefined,
         }}
@@ -100,14 +104,14 @@ export default function ConditionPage() {
           </div>
 
           <div className="mt-10 bg-navy-900 rounded-3xl p-7 sm:p-9 text-white">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white">Discuss Your Reports With Dr. Naikwade</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white">Discuss Your Reports With {doctorNames}</h2>
             <p className="mt-3 text-navy-100">
-              In-person consultation in Mumbai, or video consultation from anywhere in India — daily 7–10 PM, by prior
-              appointment. Share your scans on WhatsApp before the call.
+              In-person consultation in Mumbai, or video consultation from anywhere in India — by prior appointment.
+              Share your scans on WhatsApp before the call.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link
-                to="/book-appointment"
+                to={bookPath}
                 className="inline-flex items-center justify-center gap-2 bg-teal-brand hover:bg-teal-dark text-white font-semibold px-6 py-3.5 rounded-full min-h-[56px] transition-colors"
               >
                 <CalendarCheck className="w-5 h-5" aria-hidden /> Book Appointment
@@ -137,8 +141,17 @@ export default function ConditionPage() {
 
           <p className="mt-12 text-sm text-muted border-t border-line pt-5">{DISCLAIMER}</p>
           <p className="mt-2 text-sm text-muted">
-            Content reviewed by Dr. Nitin Naikwade, MBBS, MS, DNB, MCh (Neurosurgery), Fellowship in Neuroendovascular
-            Intervention.
+            Content reviewed by{' '}
+            {pageDoctors.map((d, i) => (
+              <span key={d.id}>
+                {i > 0 && ' and '}
+                <Link to={d.path} className="font-medium text-teal-dark hover:underline underline-offset-4">
+                  {d.name}
+                </Link>
+                , {d.qualifications}
+              </span>
+            ))}
+            .
           </p>
         </div>
       </section>

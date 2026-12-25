@@ -27,13 +27,69 @@ export const EMERGENCY_TEXT =
 
 export const navLinks = [
   { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
+  { label: 'Our Doctors', path: '/doctors' },
   { label: 'Conditions', path: '/conditions' },
   { label: 'Video Consultation', path: '/video-consultation' },
   { label: 'Videos', path: '/videos' },
   { label: 'Patient Education', path: '/patient-education' },
   { label: 'Contact', path: '/contact' },
 ];
+
+export type DoctorId = 'nitin' | 'ashvini';
+
+export interface DoctorProfile {
+  id: DoctorId;
+  name: string;
+  shortName: string;
+  title: string;
+  qualifications: string;
+  photo: string;
+  photoAlt: string;
+  path: string;
+  specialties: string[];
+  schemaId: string;
+}
+
+export const doctors: DoctorProfile[] = [
+  {
+    id: 'nitin',
+    name: 'Dr. Nitin Naikwade',
+    shortName: 'Dr. Nitin Naikwade',
+    title: 'Hybrid Neurosurgeon | Neuroendovascular Specialist',
+    qualifications: 'MBBS, MS, DNB, MCh (Neurosurgery) · Fellowship in Neuroendovascular Intervention (SNVI)',
+    photo: '/images/dr-nitin-scrubs.jpg',
+    photoAlt: 'Dr. Nitin Naikwade, hybrid neurosurgeon and neuroendovascular specialist in Mumbai',
+    path: '/doctors/dr-nitin-naikwade',
+    specialties: ['Stroke & thrombectomy', 'Brain aneurysm', 'Neuroendovascular surgery', 'Brain haemorrhage', 'Complex spine'],
+    schemaId: `${SITE_URL}/#physician`,
+  },
+  {
+    id: 'ashvini',
+    name: 'Dr. Ashvini Mahamuni (Naikwade)',
+    shortName: 'Dr. Ashvini Mahamuni',
+    title: 'Neurosurgeon | Epilepsy, Cerebrovascular & Pediatric Neurosurgery',
+    qualifications: 'MBBS, MS, DNB (General Surgery), MCh (Neurosurgery)',
+    photo: '/images/dr-ashvini.jpg',
+    photoAlt: 'Dr. Ashvini Mahamuni (Naikwade), neurosurgeon specialising in epilepsy, cerebrovascular and pediatric neurosurgery in Mumbai',
+    path: '/doctors/dr-ashvini-mahamuni',
+    specialties: ['Epilepsy surgery', 'Cerebrovascular surgery', 'Pediatric neurosurgery', 'Microvascular neurosurgery'],
+    schemaId: `${SITE_URL}/#physician-ashvini`,
+  },
+];
+
+export const doctorById = (id: DoctorId): DoctorProfile => doctors.find((d) => d.id === id) ?? doctors[0];
+
+/** Which doctor(s) lead care for each condition page. */
+export const conditionDoctors: Record<string, DoctorId[]> = {
+  'stroke-treatment': ['nitin'],
+  'brain-aneurysm': ['nitin', 'ashvini'],
+  'brain-haemorrhage': ['nitin', 'ashvini'],
+  'neuroendovascular-surgery': ['nitin'],
+  'mechanical-thrombectomy': ['nitin'],
+  'spine-disorders': ['nitin'],
+  'epilepsy-surgery': ['ashvini'],
+  'pediatric-neurosurgery': ['ashvini'],
+};
 
 export interface ConditionSummary {
   slug: string;
@@ -103,6 +159,24 @@ export const conditions: ConditionSummary[] = [
       'Slip disc, sciatica, spinal stenosis and other spine conditions — conservative care first, minimally invasive surgery when needed.',
     image: '/images/conditions/spine-disorders.jpg',
     imageAlt: 'Medical illustration of lumbar spine vertebrae with a slipped disc pressing on a nerve',
+  },
+  {
+    slug: 'epilepsy-surgery',
+    path: '/epilepsy-surgery',
+    title: 'Epilepsy Surgery',
+    short:
+      'Evaluation and surgical treatment for epilepsy that does not respond to medicines — resective surgery, VNS and careful pre-surgical workup.',
+    image: '/images/conditions/epilepsy-surgery.jpg',
+    imageAlt: 'Medical illustration of a brain with highlighted temporal lobe electrical activity in epilepsy',
+  },
+  {
+    slug: 'pediatric-neurosurgery',
+    path: '/pediatric-neurosurgery',
+    title: 'Pediatric Neurosurgery',
+    short:
+      'Brain and spine surgery for children — hydrocephalus, brain tumours, congenital conditions and head injury, with family-centred care.',
+    image: '/images/conditions/pediatric-neurosurgery.jpg',
+    imageAlt: 'Medical illustration of a child brain and spinal cord with glowing neural pathways',
   },
 ];
 

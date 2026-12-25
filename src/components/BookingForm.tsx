@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { CalendarDays, Clock, MapPin, Send, Video } from 'lucide-react';
-import { doctor } from '../data/site';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { CalendarDays, Clock, MapPin, Send, Stethoscope, Video } from 'lucide-react';
+import { doctor, doctors, type DoctorId } from '../data/site';
 
 const TIME_SLOTS = ['7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM', '9:30 PM'];
 
@@ -24,6 +25,8 @@ export default function BookingForm({
   const today = new Date();
   const maxDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
 
+  const [searchParams] = useSearchParams();
+  const [selectedDoctor, setSelectedDoctor] = useState<DoctorId>('nitin');
   const [consultType, setConsultType] = useState<'Video Consultation' | 'In-Person Mumbai'>(defaultType);
   const [date, setDate] = useState('');
   const [slot, setSlot] = useState('');
@@ -31,6 +34,13 @@ export default function BookingForm({
   const [phone, setPhone] = useState('');
   const [concern, setConcern] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const param = searchParams.get('doctor');
+    if (param === 'ashvini' || param === 'nitin') setSelectedDoctor(param);
+  }, [searchParams]);
+
+  const chosenDoctor = doctors.find((d) => d.id === selectedDoctor) ?? doctors[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,8 +57,9 @@ export default function BookingForm({
       year: 'numeric',
     });
     const lines = [
-      'Hello Dr. Nitin Naikwade, I would like to book an appointment.',
+      `Hello ${chosenDoctor.name}, I would like to book an appointment.`,
       '',
+      `*Doctor:* ${chosenDoctor.name}`,
       `*Consultation type:* ${consultType}`,
       `*Date:* ${readableDate}`,
       `*Time:* ${slot} IST`,
@@ -61,6 +72,43 @@ export default function BookingForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <div>
+        <span className={labelClass}>
+          <Stethoscope className="w-4 h-4 inline mr-1.5 -mt-0.5 text-teal-brand" aria-hidden />
+          Choose Your Doctor
+        </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {doctors.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              aria-pressed={selectedDoctor === d.id}
+              onClick={() => setSelectedDoctor(d.id)}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-left min-h-[56px] transition-colors ${
+                selectedDoctor === d.id
+                  ? 'bg-navy-900 border-navy-900 text-white'
+                  : 'bg-white border-line text-ink hover:border-teal-brand'
+              }`}
+            >
+              <img
+                src={d.photo}
+                alt=""
+                width={44}
+                height={44}
+                loading="lazy"
+                className="w-11 h-11 rounded-full object-cover object-top shrink-0"
+              />
+              <span>
+                <span className="block font-semibold leading-snug">{d.name}</span>
+                <span className={`block text-sm ${selectedDoctor === d.id ? 'text-navy-100' : 'text-muted'}`}>
+                  {d.id === 'nitin' ? 'Hybrid Neurosurgeon' : 'Epilepsy · Pediatric · Cerebrovascular'}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div>
         <span className={labelClass}>Consultation Type</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
