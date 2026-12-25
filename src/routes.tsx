@@ -153,5 +153,6 @@ export const notFoundRoute: RouteDef = {
 };
 
 export function metaForPath(pathname: string): RouteDef {
-  return routes.find((r) => r.path === pathname) ?? notFoundRoute;
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return routes.find((r) => r.path === normalized) ?? notFoundRoute;
 }
