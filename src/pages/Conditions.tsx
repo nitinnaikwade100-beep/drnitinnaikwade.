@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-import { conditions, treatments } from '../data/site';
+import { conditions, treatments, conditionsHubImage } from '../data/site';
+import { Reveal } from '../components/effects';
 import { Breadcrumbs, CtaBand, EmergencyBanner, SectionHeading } from '../components/layout';
 
 export default function Conditions() {
@@ -14,22 +15,38 @@ export default function Conditions() {
             title="Conditions Treated by Dr. Nitin Naikwade"
             intro="Neurosurgical and neuroendovascular care in Mumbai for stroke, brain aneurysm, brain haemorrhage, cerebrovascular disorders and complex spine conditions — with video consultation and second opinions across India."
           />
+          <div className="mb-10 overflow-hidden rounded-3xl bg-navy-950">
+            <img
+              src={conditionsHubImage.src}
+              alt={conditionsHubImage.alt}
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              className="aspect-[16/9] sm:aspect-[21/9] w-full object-cover"
+            />
+          </div>
           <div className="mb-10">
             <EmergencyBanner />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {conditions.map((c) => (
-              <Link
-                key={c.slug}
-                to={c.path}
-                className="group bg-white border border-line rounded-2xl p-6 hover:border-teal-brand hover:shadow-lg transition-all"
-              >
-                <h2 className="text-2xl font-semibold group-hover:text-teal-dark">{c.title}</h2>
-                <p className="mt-3 text-muted">{c.short}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark">
-                  Symptoms, diagnosis & treatment <ArrowRight className="w-4 h-4" aria-hidden />
-                </span>
-              </Link>
+            {conditions.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">
+                <Link
+                  to={c.path}
+                  className="card-lift group flex h-full flex-col overflow-hidden bg-white border border-line rounded-2xl hover:border-teal-brand"
+                >
+                  <span className="block overflow-hidden aspect-[16/9] bg-navy-950">
+                    <img src={c.image} alt={c.imageAlt} width={1280} height={720} loading="lazy" className="card-img h-full w-full object-cover" />
+                  </span>
+                  <span className="flex flex-1 flex-col p-6">
+                    <h2 className="text-2xl font-semibold group-hover:text-teal-dark">{c.title}</h2>
+                    <p className="mt-3 text-muted">{c.short}</p>
+                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark">
+                      Symptoms, diagnosis & treatment <ArrowRight className="w-4 h-4" aria-hidden />
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -38,15 +55,16 @@ export default function Conditions() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <SectionHeading dark eyebrow="Advanced Treatments" title="Treatments Offered" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {treatments.map((t) => (
+            {treatments.map((t, i) => (
+              <Reveal key={t.title} delay={(i % 3) * 90} className="h-full">
               <Link
-                key={t.title}
                 to={t.path}
-                className="group bg-navy-800 border border-white/10 rounded-2xl p-6 hover:border-teal-300 transition-colors"
+                className="card-lift group block h-full bg-navy-800 border border-white/10 rounded-2xl p-6 hover:border-teal-300"
               >
                 <h3 className="text-xl font-semibold text-white">{t.title}</h3>
                 <p className="mt-3 text-navy-100">{t.desc}</p>
               </Link>
+              </Reveal>
             ))}
           </div>
           <p className="mt-8 text-navy-100">

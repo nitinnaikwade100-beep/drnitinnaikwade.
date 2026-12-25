@@ -14,7 +14,8 @@ export const doctor = {
   email: 'nitinnaikwade100@gmail.com',
   instagram: 'https://instagram.com/dr.nitin_hybridneurosurgeon',
   instagramHandle: '@dr.nitin_hybridneurosurgeon',
-  linkedin: 'https://www.linkedin.com/in/dr-nitin-naikwade-a6503798',
+  linkedin: 'https://www.linkedin.com/in/drnitinnaikwade',
+  linkedinArticles: 'https://www.linkedin.com/in/drnitinnaikwade/recent-activity/articles/',
   facebook: 'https://facebook.com/nitin.naikwade',
   x: 'https://x.com/NaikwadeNitin',
   photo: '/images/dr-nitin-scrubs.jpg',
@@ -39,7 +40,14 @@ export interface ConditionSummary {
   path: string;
   title: string;
   short: string;
+  image: string;
+  imageAlt: string;
 }
+
+export const conditionsHubImage = {
+  src: '/images/conditions/brain-spine-hub.jpg',
+  alt: 'Medical illustration of the human brain and spinal cord with glowing cerebral blood vessels',
+};
 
 export const conditions: ConditionSummary[] = [
   {
@@ -48,6 +56,8 @@ export const conditions: ConditionSummary[] = [
     title: 'Stroke Treatment',
     short:
       'Emergency treatment for brain stroke, including clot-busting medicine and mechanical thrombectomy to restore blood flow.',
+    image: '/images/conditions/stroke-treatment.jpg',
+    imageAlt: 'Medical illustration of a brain stroke, showing a blood clot blocking a cerebral artery',
   },
   {
     slug: 'brain-aneurysm',
@@ -55,6 +65,8 @@ export const conditions: ConditionSummary[] = [
     title: 'Brain Aneurysm',
     short:
       'Diagnosis and treatment of brain aneurysms with endovascular coiling or microsurgical clipping, chosen for your anatomy.',
+    image: '/images/conditions/brain-aneurysm.jpg',
+    imageAlt: 'Medical illustration of a brain aneurysm, a balloon-like bulge in a cerebral artery wall',
   },
   {
     slug: 'brain-haemorrhage',
@@ -62,6 +74,8 @@ export const conditions: ConditionSummary[] = [
     title: 'Brain Haemorrhage',
     short:
       'Care for bleeding inside the brain — finding the cause, controlling the bleed and planning surgery or endovascular treatment.',
+    image: '/images/conditions/brain-haemorrhage.jpg',
+    imageAlt: 'Medical illustration of bleeding inside brain tissue in brain haemorrhage',
   },
   {
     slug: 'neuroendovascular-surgery',
@@ -69,6 +83,8 @@ export const conditions: ConditionSummary[] = [
     title: 'Neuroendovascular Surgery',
     short:
       'Minimally invasive treatment of brain blood vessels from inside, through a tiny catheter — angiography, coiling, stenting and embolization.',
+    image: '/images/conditions/neuroendovascular-surgery.jpg',
+    imageAlt: 'Medical illustration of a catheter navigating brain blood vessels during neuroendovascular surgery',
   },
   {
     slug: 'mechanical-thrombectomy',
@@ -76,6 +92,8 @@ export const conditions: ConditionSummary[] = [
     title: 'Mechanical Thrombectomy',
     short:
       'Catheter-based removal of a large brain clot causing stroke, restoring blood flow when medicines alone are not enough.',
+    image: '/images/conditions/mechanical-thrombectomy.jpg',
+    imageAlt: 'Medical illustration of mechanical thrombectomy removing a blood clot from a brain artery',
   },
   {
     slug: 'spine-disorders',
@@ -83,6 +101,8 @@ export const conditions: ConditionSummary[] = [
     title: 'Spine Disorders',
     short:
       'Slip disc, sciatica, spinal stenosis and other spine conditions — conservative care first, minimally invasive surgery when needed.',
+    image: '/images/conditions/spine-disorders.jpg',
+    imageAlt: 'Medical illustration of lumbar spine vertebrae with a slipped disc pressing on a nerve',
   },
 ];
 

@@ -3,6 +3,7 @@ import { ArrowRight, CalendarCheck, Video } from 'lucide-react';
 import { conditionPages } from '../data/conditions';
 import { conditions, DISCLAIMER, SITE_URL } from '../data/site';
 import { Breadcrumbs, CtaBand, EmergencyBanner, FaqList, JsonLd, faqSchema } from '../components/layout';
+import { Reveal } from '../components/effects';
 import NotFound from './NotFound';
 
 export default function ConditionPage() {
@@ -24,6 +25,7 @@ export default function ConditionPage() {
           author: { '@id': `${SITE_URL}/#physician` },
           reviewedBy: { '@id': `${SITE_URL}/#physician` },
           inLanguage: 'en-IN',
+          primaryImageOfPage: summary ? `${SITE_URL}${summary.image}` : undefined,
         }}
       />
       <JsonLd data={faqSchema(page.faqs)} />
@@ -37,6 +39,18 @@ export default function ConditionPage() {
             ]}
           />
           <h1 className="text-4xl sm:text-5xl font-semibold leading-tight">{page.h1}</h1>
+          {summary && (
+            <figure className="mt-8 overflow-hidden rounded-3xl bg-navy-950">
+              <img
+                src={summary.image}
+                alt={summary.imageAlt}
+                width={1280}
+                height={720}
+                fetchPriority="high"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </figure>
+          )}
           <div className="prose-medical mt-6 text-lg">
             {page.intro.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
@@ -63,11 +77,13 @@ export default function ConditionPage() {
 
           <h2 className="text-3xl font-semibold mt-12 mb-5">Treatment Options</h2>
           <div className="space-y-4">
-            {page.treatments.map((t) => (
-              <div key={t.title} className="border border-line rounded-2xl p-6 bg-white">
+            {page.treatments.map((t, i) => (
+              <Reveal key={t.title} delay={Math.min(i, 3) * 70}>
+              <div className="card-lift border border-line rounded-2xl p-6 bg-white">
                 <h3 className="text-xl font-semibold">{t.title}</h3>
                 <p className="mt-2 text-muted">{t.desc}</p>
               </div>
+              </Reveal>
             ))}
           </div>
 

@@ -2,7 +2,8 @@ import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck, GraduationCap, Instagram, MonitorSmartphone, Phone, Video } from 'lucide-react';
 import { doctor, conditions, treatments, reels, expertiseAreas } from '../data/site';
 import { articles } from '../data/articles';
-import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd } from '../components/layout';
+import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
+import { Reveal, VesselCanvas } from '../components/effects';
 
 const homeFaqs = [
   {
@@ -29,8 +30,10 @@ export default function Home() {
       <JsonLd data={faqSchema(homeFaqs)} />
 
       {/* HERO */}
-      <section className="bg-navy-950 text-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+      <section className="relative overflow-hidden bg-navy-950 text-white">
+        <VesselCanvas className="absolute inset-0 w-full h-full opacity-70" />
+        <div aria-hidden className="hero-glow absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-teal-500/15 blur-3xl pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <p className="text-sm font-semibold tracking-[0.14em] uppercase text-teal-300 mb-4">
               Neurosurgeon in Mumbai · Video Consultation Across India
@@ -76,7 +79,7 @@ export default function Home() {
             />
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pb-10">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-10">
           <EmergencyBanner />
         </div>
       </section>
@@ -123,18 +126,24 @@ export default function Home() {
             intro="Clear, patient-friendly information on each condition — symptoms, diagnosis, treatment options and when to consult a neurosurgeon."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {conditions.map((c) => (
-              <Link
-                key={c.slug}
-                to={c.path}
-                className="group bg-white border border-line rounded-2xl p-6 hover:border-teal-brand hover:shadow-lg transition-all"
-              >
-                <h3 className="text-2xl font-semibold group-hover:text-teal-dark">{c.title}</h3>
-                <p className="mt-3 text-muted">{c.short}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark">
-                  Learn more <ArrowRight className="w-4 h-4" aria-hidden />
-                </span>
-              </Link>
+            {conditions.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">
+                <Link
+                  to={c.path}
+                  className="card-lift group flex h-full flex-col overflow-hidden bg-white border border-line rounded-2xl hover:border-teal-brand"
+                >
+                  <span className="block overflow-hidden aspect-[16/9] bg-navy-950">
+                    <img src={c.image} alt={c.imageAlt} width={1280} height={720} loading="lazy" className="card-img h-full w-full object-cover" />
+                  </span>
+                  <span className="flex flex-1 flex-col p-6">
+                    <h3 className="text-2xl font-semibold group-hover:text-teal-dark">{c.title}</h3>
+                    <p className="mt-3 text-muted">{c.short}</p>
+                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark">
+                      Learn more <ArrowRight className="w-4 h-4" aria-hidden />
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -149,11 +158,11 @@ export default function Home() {
             title="Surgical and Endovascular Expertise Under One Roof"
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {treatments.map((t) => (
+            {treatments.map((t, i) => (
+              <Reveal key={t.title} delay={(i % 3) * 90} className="h-full">
               <Link
-                key={t.title}
                 to={t.path}
-                className="group bg-navy-800 border border-white/10 rounded-2xl p-6 hover:border-teal-300 transition-colors"
+                className="card-lift group block h-full bg-navy-800 border border-white/10 rounded-2xl p-6 hover:border-teal-300"
               >
                 <h3 className="text-xl font-semibold text-white">{t.title}</h3>
                 <p className="mt-3 text-navy-100">{t.desc}</p>
@@ -161,6 +170,7 @@ export default function Home() {
                   Learn more <ArrowRight className="w-4 h-4" aria-hidden />
                 </span>
               </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -219,14 +229,16 @@ export default function Home() {
             intro="Short videos explaining stroke, brain aneurysm and spine conditions in simple language."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {reels.map((reel) => (
-              <article key={reel.code} className="bg-white border border-line rounded-3xl p-4">
+            {reels.map((reel, i) => (
+              <Reveal key={reel.code} delay={(i % 3) * 90} className="h-full">
+              <article className="card-lift h-full bg-white border border-line rounded-3xl p-4">
                 <ReelEmbed code={reel.code} title={reel.title} />
                 <h3 className="mt-4 text-lg font-semibold leading-snug">
                   <Link to={`/videos/${reel.slug}`} className="hover:text-teal-dark">{reel.title}</Link>
                 </h3>
                 <p className="mt-1 text-sm font-semibold tracking-wide uppercase text-teal-brand">{reel.topic}</p>
               </article>
+              </Reveal>
             ))}
           </div>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -263,6 +275,9 @@ export default function Home() {
             <Link to="/patient-education" className="mt-5 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2">
               All articles <ArrowRight className="w-5 h-5" aria-hidden />
             </Link>
+            <div className="mt-6">
+              <LinkedInCard />
+            </div>
           </div>
           <div>
             <SectionHeading eyebrow="Common Questions" title="Frequently Asked Questions" />

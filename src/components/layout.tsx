@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import {
   AlertTriangle,
+  ArrowUpRight,
   CalendarCheck,
   ChevronDown,
   ChevronRight,
@@ -264,6 +265,47 @@ export function Navbar() {
         </nav>
       )}
     </header>
+  );
+}
+
+export function LinkedInCard({ dark = false }: { dark?: boolean }) {
+  return (
+    <div
+      className={`rounded-3xl p-6 sm:p-7 border ${
+        dark ? 'bg-navy-800 border-white/10 text-white' : 'bg-navy-900 border-navy-900 text-white'
+      }`}
+    >
+      <div className="flex items-start gap-4">
+        <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#0a66c2] shrink-0">
+          <Linkedin className="w-6 h-6 text-white" aria-hidden />
+        </span>
+        <div>
+          <h3 className="text-xl font-semibold text-white">Dr. Nitin Naikwade on LinkedIn</h3>
+          <p className="mt-1.5 text-navy-100 text-[15px] leading-relaxed">
+            Case insights, neurovascular updates and articles on stroke, brain aneurysm and hybrid
+            neurosurgery — written for patients, families and fellow clinicians.
+          </p>
+        </div>
+      </div>
+      <div className="mt-5 flex flex-col sm:flex-row gap-3">
+        <a
+          href={doctor.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center justify-center gap-2 bg-white text-navy-900 font-semibold px-5 py-3 rounded-full min-h-[52px] hover:bg-navy-50 transition-colors"
+        >
+          <Linkedin className="w-5 h-5" aria-hidden /> Connect on LinkedIn
+        </a>
+        <a
+          href={doctor.linkedinArticles}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-semibold px-5 py-3 rounded-full min-h-[52px] hover:border-teal-300 hover:text-teal-300 transition-colors"
+        >
+          Read my articles <ArrowUpRight className="w-5 h-5" aria-hidden />
+        </a>
+      </div>
+    </div>
   );
 }
 

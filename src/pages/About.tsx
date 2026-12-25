@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { GraduationCap, Stethoscope, Video } from 'lucide-react';
 import { doctor, expertiseAreas } from '../data/site';
-import { Breadcrumbs, CtaBand, SectionHeading } from '../components/layout';
+import { Breadcrumbs, CtaBand, SectionHeading, LinkedInCard } from '../components/layout';
 
 export default function About() {
   return (
@@ -102,6 +102,11 @@ export default function About() {
             <Link to="/patient-education" className="inline-flex items-center justify-center border border-navy-900 text-navy-900 font-semibold px-6 py-3.5 rounded-full min-h-[56px] hover:bg-navy-50">
               Read articles
             </Link>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pb-14">
+          <div className="max-w-2xl">
+            <LinkedInCard />
           </div>
         </div>
       </section>
