@@ -51,7 +51,7 @@ export default function ConditionPage() {
                 width={1280}
                 height={720}
                 fetchPriority="high"
-                className="aspect-[16/9] w-full object-cover"
+                className="fx-img aspect-[16/9] w-full object-cover"
               />
             </figure>
           )}

@@ -86,7 +86,7 @@ export function SectionHeading({
   dark?: boolean;
 }) {
   return (
-    <div className="max-w-3xl mb-10 sm:mb-12">
+    <div className="fx-heading max-w-3xl mb-10 sm:mb-12">
       {eyebrow && (
         <p className={`text-sm font-semibold tracking-[0.14em] uppercase mb-3 ${dark ? 'text-teal-300' : 'text-teal-brand'}`}>
           {eyebrow}

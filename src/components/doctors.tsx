@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck } from 'lucide-react';
 import { doctors, type DoctorProfile } from '../data/site';
-import { Reveal } from './effects';
+import { Reveal, Tilt } from './effects';
 
 export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
   return (
@@ -52,8 +52,10 @@ export function DoctorCards() {
   return (
     <div className="grid md:grid-cols-2 gap-6 max-w-5xl">
       {doctors.map((d, i) => (
-        <Reveal key={d.id} delay={i * 90} className="h-full">
-          <DoctorCard doctor={d} />
+        <Reveal key={d.id} delay={i * 90} variant={i === 0 ? 'left' : 'right'} className="h-full">
+          <Tilt className="h-full">
+            <DoctorCard doctor={d} />
+          </Tilt>
         </Reveal>
       ))}
     </div>

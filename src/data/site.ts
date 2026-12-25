@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://drnitinnaikwade.netlify.app';
+export const SITE_URL = 'https://360brainandspine.com';
 
 export const brand = {
   name: '360 Brain & Spine',

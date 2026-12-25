@@ -3,7 +3,7 @@ import { ArrowRight, CalendarCheck, GraduationCap, Instagram, MonitorSmartphone,
 import { doctor, treatments, reels, expertiseAreas } from '../data/site';
 import { articles } from '../data/articles';
 import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
-import { Reveal, VesselCanvas } from '../components/effects';
+import { Reveal, VesselCanvas, HeroParallax, Marquee, PulseLine, SpinBadge, CountUp } from '../components/effects';
 import { DoctorCards } from '../components/doctors';
 import { CentreCards, SpecialtyNavigator } from '../components/centres';
 
@@ -32,22 +32,22 @@ export default function Home() {
       <JsonLd data={faqSchema(homeFaqs)} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
+      <HeroParallax className="relative overflow-hidden bg-navy-950 text-white">
         <VesselCanvas className="absolute inset-0 w-full h-full opacity-70" />
         <div aria-hidden className="hero-glow absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-teal-500/15 blur-3xl pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="text-sm font-semibold tracking-[0.14em] uppercase text-teal-300 mb-4">
+            <p className="hero-in text-sm font-semibold tracking-[0.14em] uppercase text-teal-300 mb-4">
               360 Brain &amp; Spine · Mumbai · Video Consultation Across India
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-semibold text-white">
+            <h1 className="hero-in text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-semibold text-white" style={{ animationDelay: '120ms' }}>
               Advanced Brain, Spine &amp; Neuroendovascular Care
             </h1>
-            <p className="mt-5 text-lg sm:text-xl text-navy-100 leading-relaxed">
+            <p className="hero-in mt-5 text-lg sm:text-xl text-navy-100 leading-relaxed" style={{ animationDelay: '240ms' }}>
               A comprehensive neurosurgical &amp; neurovascular centre for stroke, brain tumour, spine, epilepsy and
               paediatric neurosurgery. <span className="font-semibold text-white">Two Experts. One Team.</span>
             </p>
-            <div className="mt-6 grid sm:grid-cols-2 gap-4">
+            <div className="hero-in mt-6 grid sm:grid-cols-2 gap-4" style={{ animationDelay: '360ms' }}>
               <p>
                 <Link to="/doctors/dr-nitin-naikwade" className="font-serif font-semibold text-white text-xl hover:text-teal-300">
                   Dr. Nitin Naikwade
@@ -63,7 +63,7 @@ export default function Home() {
                 <span className="block text-navy-100 mt-1">Epilepsy · Paediatric neurosurgery · Cerebrovascular · Microvascular</span>
               </p>
             </div>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <div className="hero-in mt-8 flex flex-col sm:flex-row gap-3" style={{ animationDelay: '480ms' }}>
               <Link
                 to="/book-appointment"
                 className="inline-flex items-center justify-center gap-2 bg-teal-brand hover:bg-teal-dark text-white font-semibold px-7 py-4 rounded-full min-h-[60px] text-lg whitespace-nowrap transition-colors"
@@ -80,8 +80,26 @@ export default function Home() {
             <a href={doctor.phoneHref} className="mt-5 inline-flex items-center gap-2 text-navy-100 hover:text-white font-medium py-2">
               <Phone className="w-5 h-5 text-teal-300" aria-hidden /> {doctor.phoneDisplay}
             </a>
+            <PulseLine className="mt-4 h-7 w-64 text-teal-300/80" />
+            <dl className="hero-in mt-4 grid grid-cols-3 max-w-md divide-x divide-white/10 border-y border-white/10 py-4" style={{ animationDelay: '600ms' }}>
+              <div className="pr-4">
+                <dt className="sr-only">Specialty centres</dt>
+                <dd className="font-serif text-3xl font-bold text-white"><CountUp end={6} /></dd>
+                <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Specialty Centres</dd>
+              </div>
+              <div className="px-4">
+                <dt className="sr-only">Neurosurgeons</dt>
+                <dd className="font-serif text-3xl font-bold text-white"><CountUp end={2} /></dd>
+                <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Neurosurgeons, One Team</dd>
+              </div>
+              <div className="pl-4">
+                <dt className="sr-only">Video consultation hours</dt>
+                <dd className="font-serif text-3xl font-bold text-white">7–10<span className="text-lg"> PM</span></dd>
+                <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Daily Video Consults</dd>
+              </div>
+            </dl>
           </div>
-          <div className="relative grid grid-cols-2 gap-4 max-w-lg mx-auto lg:max-w-none w-full">
+          <div className="parallax-2 relative grid grid-cols-2 gap-4 max-w-lg mx-auto lg:max-w-none w-full">
             <img
               src={doctor.photo}
               alt={doctor.photoAlt}
@@ -98,12 +116,33 @@ export default function Home() {
               fetchPriority="high"
               className="w-full aspect-[3/4] object-cover object-top rounded-3xl mt-8"
             />
+            <div className="parallax-3 absolute -left-3 sm:-left-8 top-6 z-10">
+              <span className="floaty inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 text-sm font-semibold shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-teal-300 animate-pulse" aria-hidden /> Stroke &amp; Thrombectomy
+              </span>
+            </div>
+            <div className="parallax-3 absolute -right-2 sm:-right-5 bottom-16 z-10">
+              <span className="floaty-slow inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 text-sm font-semibold shadow-lg" style={{ animationDelay: '1.2s' }}>
+                <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" aria-hidden /> Epilepsy Surgery
+              </span>
+            </div>
+            <div className="parallax-3 absolute left-1/2 -translate-x-1/2 -bottom-8 z-10 hidden sm:block">
+              <SpinBadge className="w-28 h-28 rounded-full bg-navy-900/70 backdrop-blur-md border border-white/15 shadow-2xl" />
+            </div>
           </div>
         </div>
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-10">
           <EmergencyBanner />
         </div>
-      </section>
+      </HeroParallax>
+
+      {/* SPECIALTY TICKER */}
+      <div className="bg-navy-900 border-y border-white/10 text-navy-100 py-4 text-[15px] font-semibold tracking-wide">
+        <Marquee
+          label="Specialties at 360 Brain and Spine"
+          items={['Stroke & Thrombectomy', 'Brain Aneurysm', 'Brain Tumour', 'Epilepsy Surgery', 'Paediatric Neurosurgery', 'Cerebrovascular', 'Spine Disorders', 'Neuroendovascular', 'Second Opinion', 'Video Consultation Pan-India']}
+        />
+      </div>
 
       {/* CREDIBILITY */}
       <section className="py-14 sm:py-20">
@@ -225,14 +264,16 @@ export default function Home() {
               <MonitorSmartphone className="w-5 h-5" aria-hidden /> Book Video Consultation
             </Link>
           </div>
+          <Reveal variant="right">
           <img
             src="/images/dr-nitin-whitecoat.jpg"
             alt="Dr. Nitin Naikwade during consultation"
             width={900}
             height={1000}
             loading="lazy"
-            className="w-full aspect-[4/5] max-w-md mx-auto object-cover object-top rounded-3xl"
+            className="fx-img w-full aspect-[4/5] max-w-md mx-auto object-cover object-top rounded-3xl"
           />
+          </Reveal>
         </div>
       </section>
 
@@ -257,7 +298,7 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <div className="hero-in mt-8 flex flex-col sm:flex-row gap-3" style={{ animationDelay: '480ms' }}>
             <Link to="/videos" className="inline-flex items-center justify-center gap-2 border border-navy-900 text-navy-900 font-semibold px-6 py-3.5 rounded-full min-h-[56px] hover:bg-navy-50">
               All videos
             </Link>
@@ -279,12 +320,14 @@ export default function Home() {
           <div>
             <SectionHeading eyebrow="Patient Education" title="Understand Your Condition" />
             <ul className="space-y-4">
-              {articles.slice(0, 4).map((a) => (
+              {articles.slice(0, 4).map((a, i) => (
                 <li key={a.slug}>
-                  <Link to={`/patient-education/${a.slug}`} className="group block border border-line rounded-2xl p-5 hover:border-teal-brand transition-colors">
+                  <Reveal variant="left" delay={i * 80}>
+                  <Link to={`/patient-education/${a.slug}`} className="card-lift group block border border-line rounded-2xl p-5 hover:border-teal-brand">
                     <span className="font-serif text-lg font-semibold text-navy-900 group-hover:text-teal-dark leading-snug block">{a.title}</span>
                     <span className="text-sm text-muted mt-1 block">{a.readingTime}</span>
                   </Link>
+                  </Reveal>
                 </li>
               ))}
             </ul>
@@ -305,14 +348,19 @@ export default function Home() {
       {/* CONTACT STRIP */}
       <section className="py-14 sm:py-16 bg-teal-light">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-8">
+          <Reveal delay={0}>
           <div>
             <h3 className="text-xl font-semibold">360 Brain &amp; Spine — Mumbai</h3>
             <p className="mt-2 text-muted">In-person consultations in Mumbai, by prior appointment. Hospital/clinic setup details will be announced here.</p>
           </div>
+          </Reveal>
+          <Reveal delay={100}>
           <div>
             <h3 className="text-xl font-semibold">Video Consultation — Pan-India</h3>
             <p className="mt-2 text-muted">Daily 7–10 PM IST, by prior appointment. Second opinions on scans and reports from anywhere in India.</p>
           </div>
+          </Reveal>
+          <Reveal delay={200}>
           <div>
             <h3 className="text-xl font-semibold">Contact</h3>
             <p className="mt-2">
@@ -320,6 +368,7 @@ export default function Home() {
               <span className="block text-muted mt-1 break-all">{doctor.email}</span>
             </p>
           </div>
+          </Reveal>
         </div>
       </section>
 

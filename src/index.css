@@ -80,3 +80,87 @@ body {
   .card-lift:hover .card-img { transform: none; }
   .hero-glow { animation: none; }
 }
+
+/* ===== Animation upgrade: hero entrance, parallax, marquee, micro-interactions ===== */
+
+/* Hero entrance (CSS-only, staggered via inline animation-delay) */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-in { animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Mouse parallax layers (vars set by HeroParallax; inert without JS/touch) */
+.parallax-1, .parallax-2, .parallax-3 { transition: transform 0.35s ease-out; will-change: transform; }
+.parallax-1 { transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 5px), 0); }
+.parallax-2 { transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -9px), 0); }
+.parallax-3 { transform: translate3d(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * 13px), 0); }
+
+/* Gentle float for hero specialty chips */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.floaty { animation: floaty 5.5s ease-in-out infinite; }
+.floaty-slow { animation: floaty 7.5s ease-in-out infinite; }
+
+/* Rotating circular badge */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 20s linear infinite; }
+.spin-badge { position: relative; }
+
+/* Specialty marquee ticker */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+.marquee-row { display: flex; align-items: center; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ECG pulse line draw/flow */
+.pulse-path { stroke-dasharray: 120 480; animation: pulse-flow 3.2s linear infinite; }
+@keyframes pulse-flow { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+/* Reveal variants */
+.reveal-hidden.reveal-left { transform: translateX(-40px); }
+.reveal-hidden.reveal-right { transform: translateX(40px); }
+.reveal-hidden.reveal-zoom { transform: scale(0.94) translateY(14px); }
+.reveal-hidden.reveal-visible { opacity: 1; transform: none; }
+
+/* Heading underline sweep + image clip reveal (armed client-side only) */
+.fx-heading h2 { position: relative; display: inline-block; }
+.fx-heading h2::after {
+  content: ""; position: absolute; left: 0; bottom: -8px; height: 3px; width: 72px;
+  border-radius: 999px; background: linear-gradient(90deg, var(--color-teal-brand), #2dd4bf);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.fx-heading.fx-in h2::after { transform: scaleX(1); }
+.fx-img.fx-armed { clip-path: inset(0 0 100% 0 round 24px); transform: scale(1.06); }
+.fx-img { transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.fx-img.fx-armed.fx-in { clip-path: inset(0 0 0 0 round 24px); transform: scale(1); }
+
+/* Primary button shine sweep + lift */
+a[class~="bg-teal-brand"], button[class~="bg-teal-brand"] {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+a[class~="bg-teal-brand"]:hover, button[class~="bg-teal-brand"]:hover {
+  transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(14, 124, 134, 0.55);
+}
+a[class~="bg-teal-brand"]::after, button[class~="bg-teal-brand"]::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s ease;
+}
+a[class~="bg-teal-brand"]:hover::after, button[class~="bg-teal-brand"]:hover::after { transform: translateX(120%); }
+
+/* Route-change fade */
+@keyframes page-in { from { transform: translateY(10px); } to { transform: none; } }
+.page-in { animation: page-in 0.45s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .floaty, .floaty-slow, .spin-slow, .marquee-track, .pulse-path, .page-in { animation: none !important; }
+  .parallax-1, .parallax-2, .parallax-3 { transform: none !important; transition: none; }
+  .fx-heading h2::after { transform: scaleX(1); transition: none; }
+  .fx-img.fx-armed { clip-path: none; transform: none; }
+  a[class~="bg-teal-brand"]:hover, button[class~="bg-teal-brand"]:hover { transform: none; }
+}

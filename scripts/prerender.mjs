@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render, routeMeta } from '../dist-server/entry-server.js';
 
-const SITE_URL = 'https://drnitinnaikwade.netlify.app';
+const SITE_URL = 'https://360brainandspine.com';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const template = readFileSync(join(root, 'dist/index.html'), 'utf-8');
 

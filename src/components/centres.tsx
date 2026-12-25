@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck, Siren } from 'lucide-react';
 import { centres, doctorById, type DoctorId } from '../data/site';
-import { Reveal } from './effects';
+import { Reveal, Tilt } from './effects';
 
 export function CentreCards() {
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {centres.map((centre, i) => (
-        <Reveal key={centre.number} delay={(i % 3) * 90} className="h-full">
+        <Reveal key={centre.number} delay={(i % 3) * 90} variant="zoom" className="h-full">
+          <Tilt className="h-full">
           <article className="card-lift group flex h-full flex-col overflow-hidden bg-white border border-line rounded-2xl hover:border-teal-brand">
             <span className="relative block overflow-hidden aspect-[16/9] bg-navy-950">
               <img
@@ -44,6 +45,7 @@ export function CentreCards() {
               </span>
             </span>
           </article>
+          </Tilt>
         </Reveal>
       ))}
     </div>
