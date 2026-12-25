@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, BookOpen, GraduationCap, Languages, Stethoscope, Video } from 'lucide-react';
-import { doctorById, DISCLAIMER, SITE_URL } from '../data/site';
+import { doctorById, DISCLAIMER, formatFee, SITE_URL } from '../data/site';
 import { Breadcrumbs, CtaBand, EmergencyBanner, JsonLd, SectionHeading } from '../components/layout';
 
 const ashvini = doctorById('ashvini');
@@ -89,6 +89,22 @@ export default function DoctorAshvini() {
             { '@type': 'MedicalTherapy', name: 'Second Opinion' },
           ],
           knowsLanguage: ['English', 'Marathi', 'Hindi'],
+          makesOffer: [
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Video Consultation with Dr. Ashvini Mahamuni (Naikwade)' },
+              price: ashvini.fees.video,
+              priceCurrency: 'INR',
+              url: `${SITE_URL}/book-appointment?doctor=ashvini`,
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'In-Person Consultation with Dr. Ashvini Mahamuni (Naikwade)' },
+              price: ashvini.fees['in-person'],
+              priceCurrency: 'INR',
+              url: `${SITE_URL}/book-appointment?doctor=ashvini`,
+            },
+          ],
         }}
       />
       <section className="py-10 sm:py-16">
@@ -160,6 +176,9 @@ export default function DoctorAshvini() {
                     <p className="text-muted mt-1">
                       In-person in Mumbai and video consultation across India, by prior appointment. Share scans and
                       reports on WhatsApp before your consultation.
+                    </p>
+                    <p className="mt-3 font-semibold text-navy-900">
+                      Video {formatFee(ashvini.fees.video)} · In-person {formatFee(ashvini.fees['in-person'])}
                     </p>
                     <Link
                       to="/book-appointment?doctor=ashvini"

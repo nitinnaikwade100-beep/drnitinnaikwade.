@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck } from 'lucide-react';
-import { doctors, type DoctorProfile } from '../data/site';
+import { doctors, formatFee, type DoctorProfile } from '../data/site';
 import { Reveal, Tilt } from './effects';
 
 export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
@@ -31,6 +31,9 @@ export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
             </li>
           ))}
         </ul>
+        <p className="mt-5 rounded-2xl bg-surface border border-line px-4 py-3 font-semibold text-navy-900">
+          Video {formatFee(doctor.fees.video)} · In-person {formatFee(doctor.fees['in-person'])}
+        </p>
         <div className="mt-auto pt-6 flex flex-col sm:flex-row gap-3">
           <Link
             to={doctor.path}

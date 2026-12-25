@@ -1,6 +1,7 @@
 import { CheckCircle2, FileText, MonitorSmartphone, ShieldCheck } from 'lucide-react';
 import { Breadcrumbs, EmergencyBanner, FaqList, JsonLd, SectionHeading, faqSchema } from '../components/layout';
 import BookingForm from '../components/BookingForm';
+import { doctors, formatFee } from '../data/site';
 
 const faqs = [
   {
@@ -42,6 +43,16 @@ export default function VideoConsultation() {
             Consult Dr. Nitin Naikwade, hybrid neurosurgeon and neuroendovascular specialist, from your home. By prior
             appointment only — book a 30-minute slot, share your reports, and get a clear plan.
           </p>
+          <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
+            {doctors.map((d) => (
+              <div key={d.id} className="rounded-2xl border border-white/15 bg-white/10 px-5 py-4">
+                <p className="font-semibold text-white">{d.name}</p>
+                <p className="mt-1 text-navy-100">
+                  Video consultation fee: <span className="font-bold text-white">{formatFee(d.fees.video)}</span>
+                </p>
+              </div>
+            ))}
+          </div>
           <div className="mt-8 max-w-3xl">
             <EmergencyBanner compact />
           </div>
@@ -56,7 +67,7 @@ export default function VideoConsultation() {
               {
                 Icon: MonitorSmartphone,
                 title: '1. Book Your Slot',
-                desc: 'Pick a date and a 30-minute slot between 7:00 and 9:30 PM. Your booking opens on WhatsApp and is confirmed there. No advance payment is taken on this website.',
+                desc: 'Pick a doctor, date and 30-minute slot between 7:00 and 9:30 PM. Pay securely online when the payment option is shown, or book on WhatsApp without paying online.',
               },
               {
                 Icon: FileText,

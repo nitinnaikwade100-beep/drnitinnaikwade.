@@ -19,7 +19,7 @@ export default function BookAppointment() {
             <ol className="space-y-5 mb-8">
               {[
                 { title: 'Pick type, date & slot', desc: '30-minute slots from 7:00 to 9:30 PM, every day.' },
-                { title: 'Confirm on WhatsApp', desc: 'Submitting opens WhatsApp with your details filled in. Your appointment is confirmed in that chat — no advance payment is taken on this website.' },
+                { title: 'Pay online or use WhatsApp', desc: 'When online payment is shown, pay securely through Razorpay and then send your booking reference on WhatsApp. You can also book on WhatsApp without paying online.' },
                 { title: 'Share your reports', desc: 'Send MRI/CT reports and images on WhatsApp before your consultation so the discussion is specific to your case.' },
               ].map((step, i) => (
                 <li key={step.title} className="flex gap-4">
@@ -45,7 +45,7 @@ export default function BookAppointment() {
             <h2 className="text-2xl font-semibold mb-1">Request Your Slot</h2>
             <p className="text-muted mb-6 flex items-center gap-2">
               <MessageCircle className="w-5 h-5 text-teal-brand" aria-hidden />
-              Booking confirmed on WhatsApp
+              Fees shown before you confirm
             </p>
             <BookingForm />
           </div>

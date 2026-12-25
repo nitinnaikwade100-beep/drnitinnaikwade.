@@ -45,6 +45,23 @@ export const navLinks = [
 ];
 
 export type DoctorId = 'nitin' | 'ashvini';
+export type ConsultationType = 'video' | 'in-person';
+
+/**
+ * Owner-set consultation fees in INR (25 Dec 2026).
+ * This is the single source of truth for every fee shown on the website.
+ * The Netlify payment functions keep a matching server-side copy because
+ * amounts must never be trusted from the browser.
+ */
+export const consultationFees: Record<DoctorId, Record<ConsultationType, number>> = {
+  nitin: { video: 1500, 'in-person': 2500 },
+  ashvini: { video: 1000, 'in-person': 2000 },
+};
+
+export const formatFee = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
+
+export const consultationFee = (doctorId: DoctorId, type: ConsultationType) =>
+  consultationFees[doctorId][type];
 
 export interface DoctorProfile {
   id: DoctorId;
@@ -57,6 +74,7 @@ export interface DoctorProfile {
   photoAlt: string;
   path: string;
   specialties: string[];
+  fees: Record<ConsultationType, number>;
   schemaId: string;
 }
 
@@ -72,6 +90,7 @@ export const doctors: DoctorProfile[] = [
     photoAlt: 'Dr. Nitin Naikwade, hybrid neurosurgeon and neuroendovascular specialist in Mumbai',
     path: '/doctors/dr-nitin-naikwade',
     specialties: ['Stroke & thrombectomy', 'Brain aneurysm', 'Neuroendovascular surgery', 'Brain haemorrhage', 'Complex spine'],
+    fees: consultationFees.nitin,
     schemaId: `${SITE_URL}/#physician`,
   },
   {
@@ -85,6 +104,7 @@ export const doctors: DoctorProfile[] = [
     photoAlt: 'Dr. Ashvini Mahamuni (Naikwade), neurosurgeon specialising in cerebrovascular, epilepsy and pediatric neurosurgery in Mumbai',
     path: '/doctors/dr-ashvini-mahamuni',
     specialties: ['Cerebrovascular surgery', 'Epilepsy surgery', 'Pediatric neurosurgery', 'Microvascular neurosurgery'],
+    fees: consultationFees.ashvini,
     schemaId: `${SITE_URL}/#physician-ashvini`,
   },
 ];

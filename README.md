@@ -18,3 +18,7 @@ View your app in AI Studio: https://ai.studio/apps/032f4ffd-d407-4c4a-9d88-410a5
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Consultation payments
+
+Razorpay setup, required Netlify environment variables, test-mode checks, and go-live steps are documented in [PAYMENTS.md](PAYMENTS.md).

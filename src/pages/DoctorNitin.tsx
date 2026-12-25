@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { GraduationCap, Stethoscope, Video } from 'lucide-react';
-import { doctor, expertiseAreas } from '../data/site';
+import { doctor, doctorById, expertiseAreas, formatFee } from '../data/site';
 import { Breadcrumbs, CtaBand, SectionHeading, LinkedInCard } from '../components/layout';
 
 export default function DoctorNitin() {
@@ -76,6 +76,10 @@ export default function DoctorNitin() {
                     <p className="text-muted mt-1">
                       In-person in Mumbai by prior appointment. Video consultation across India, daily 7–10 PM IST,
                       by prior appointment.
+                    </p>
+                    <p className="mt-3 font-semibold text-navy-900">
+                      Video {formatFee(doctorById('nitin').fees.video)} · In-person{' '}
+                      {formatFee(doctorById('nitin').fees['in-person'])}
                     </p>
                     <Link to="/book-appointment?doctor=nitin" className="mt-2 inline-block font-semibold text-teal-dark hover:underline underline-offset-4">
                       Book an appointment with Dr. Nitin Naikwade
