@@ -27,42 +27,47 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 const conditionMeta: Record<string, { title: string; description: string }> = {
   'stroke-treatment': {
-    title: 'Stroke Treatment in Mumbai | Thrombolysis & Thrombectomy — Dr. Nitin Naikwade',
+    title: 'Stroke Treatment in Mumbai | Thrombolysis & Thrombectomy — 360 Brain & Spine',
     description:
       'Emergency stroke treatment in Mumbai by hybrid neurosurgeon Dr. Nitin Naikwade: clot-busting medicine, mechanical thrombectomy and brain stenting. Know the BE-FAST warning signs and golden hour.',
   },
   'brain-aneurysm': {
-    title: 'Brain Aneurysm Treatment in Mumbai | Coiling & Clipping — Dr. Nitin Naikwade',
+    title: 'Brain Aneurysm Treatment in Mumbai | Coiling & Clipping — 360 Brain & Spine',
     description:
       'Brain aneurysm diagnosis and treatment in Mumbai: endovascular coiling, flow-diverting stents and microsurgical clipping by a dual-trained hybrid neurosurgeon. Second opinions across India.',
   },
   'brain-haemorrhage': {
-    title: 'Brain Haemorrhage Treatment in Mumbai — Dr. Nitin Naikwade, Neurosurgeon',
+    title: 'Brain Haemorrhage Treatment in Mumbai | 360 Brain & Spine',
     description:
       'Brain haemorrhage (intracerebral bleed) care in Mumbai: ICU management, surgical clot removal and endovascular treatment of aneurysm/AVM causes by Dr. Nitin Naikwade.',
   },
   'neuroendovascular-surgery': {
-    title: 'Neuroendovascular Surgery in Mumbai | Cerebral Angiography, Coiling, Embolization',
+    title: 'Neuroendovascular Surgery in Mumbai | Cerebral Angiography, Coiling, Embolization — 360 Brain & Spine',
     description:
       'Minimally invasive neuroendovascular surgery in Mumbai by SNVI fellow Dr. Nitin Naikwade: cerebral angiography, aneurysm coiling, AVM embolization, brain angioplasty and stenting.',
   },
   'mechanical-thrombectomy': {
-    title: 'Mechanical Thrombectomy in Mumbai | Emergency Stroke Clot Removal',
+    title: 'Mechanical Thrombectomy in Mumbai | Emergency Stroke Clot Removal — 360 Brain & Spine',
     description:
       'Mechanical thrombectomy for acute stroke in Mumbai: catheter-based removal of large brain clots within 6–24 hours in selected patients. Time windows, risks and what families must do.',
   },
   'spine-disorders': {
-    title: 'Spine Disorders & Spine Surgery Consultation in Mumbai — Dr. Nitin Naikwade',
+    title: 'Spine Disorders & Spine Surgery Consultation in Mumbai | 360 Brain & Spine',
     description:
       'Slip disc, sciatica, spinal stenosis and complex spine disorders: conservative care first, minimally invasive spine surgery when needed. Spine MRI second opinions by video consultation.',
   },
   'epilepsy-surgery': {
-    title: 'Epilepsy Surgery in Mumbai | Drug-Resistant Epilepsy — Dr. Ashvini Mahamuni (Naikwade)',
+    title: 'Epilepsy Surgery in Mumbai | Drug-Resistant Epilepsy — 360 Brain & Spine',
     description:
       'Epilepsy surgery evaluation in Mumbai by neurosurgeon Dr. Ashvini Mahamuni (Naikwade): resective surgery, lesionectomy, VNS for seizures not controlled by medicines. Video consultation across India.',
   },
+  'brain-tumour': {
+    title: 'Brain Tumour Treatment in Mumbai | Surgery & Second Opinion — 360 Brain & Spine',
+    description:
+      'Brain tumour evaluation and treatment in Mumbai at 360 Brain & Spine: MRI review, microsurgical removal, biopsy, embolization and second opinions by Dr. Nitin Naikwade & Dr. Ashvini Mahamuni (Naikwade). Video consultation across India.',
+  },
   'pediatric-neurosurgery': {
-    title: 'Pediatric Neurosurgery in Mumbai | Child Brain & Spine Surgery — Dr. Ashvini Mahamuni (Naikwade)',
+    title: 'Pediatric Neurosurgery in Mumbai | Child Brain & Spine Surgery — 360 Brain & Spine',
     description:
       'Pediatric neurosurgery in Mumbai by Dr. Ashvini Mahamuni (Naikwade): hydrocephalus, brain tumours, congenital conditions, pediatric epilepsy and head injury care for infants and children.',
   },
@@ -71,15 +76,15 @@ const conditionMeta: Record<string, { title: string; description: string }> = {
 export const routes: RouteDef[] = [
   {
     path: '/',
-    title: 'Dr. Nitin Naikwade | Neurosurgeon in Mumbai — Brain, Spine & Neuroendovascular Care',
+    title: '360 Brain & Spine | Neurosurgeons in Mumbai — Dr. Nitin Naikwade & Dr. Ashvini Mahamuni',
     description:
-      'Dr. Nitin Naikwade, hybrid neurosurgeon & neuroendovascular specialist in Mumbai. Stroke thrombectomy, brain aneurysm treatment, brain haemorrhage and spine surgery. Video consultation across India, daily 7–10 PM.',
+      '360 Brain & Spine, Mumbai — comprehensive neurosurgical & neurovascular centre by Dr. Nitin Naikwade (hybrid neurosurgeon) and Dr. Ashvini Mahamuni (Naikwade). Stroke, aneurysm, brain tumour, spine, epilepsy and pediatric neurosurgery. Video consultation across India.',
     component: Home,
     priority: '1.0',
   },
   {
     path: '/doctors',
-    title: 'Our Doctors | Neurosurgeons in Mumbai — Dr. Nitin Naikwade & Dr. Ashvini Mahamuni (Naikwade)',
+    title: 'Our Doctors | 360 Brain & Spine, Mumbai — Two Experts. One Team.',
     description:
       'Meet the husband-wife neurosurgical team in Mumbai: Dr. Nitin Naikwade, hybrid neurosurgeon & neuroendovascular specialist, and Dr. Ashvini Mahamuni (Naikwade), epilepsy, cerebrovascular & pediatric neurosurgeon.',
     component: Doctors,
@@ -87,7 +92,7 @@ export const routes: RouteDef[] = [
   },
   {
     path: '/doctors/dr-nitin-naikwade',
-    title: 'Dr. Nitin Naikwade | Hybrid Neurosurgeon, Mumbai',
+    title: 'Dr. Nitin Naikwade | Hybrid Neurosurgeon — 360 Brain & Spine, Mumbai',
     description:
       'MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai), Fellowship in Neuroendovascular Intervention under Dr Nitin Dange. Dual-trained in open neurosurgery and endovascular intervention.',
     component: DoctorNitin,
@@ -95,7 +100,7 @@ export const routes: RouteDef[] = [
   },
   {
     path: '/doctors/dr-ashvini-mahamuni',
-    title: 'Dr. Ashvini Mahamuni (Naikwade) | Neurosurgeon — Epilepsy, Cerebrovascular & Pediatric Neurosurgery, Mumbai',
+    title: 'Dr. Ashvini Mahamuni (Naikwade) | Neurosurgeon — 360 Brain & Spine, Mumbai',
     description:
       'MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai). Dr. Ashvini Mahamuni (Naikwade) specialises in epilepsy surgery, cerebrovascular, pediatric and microvascular neurosurgery. Consultations by prior appointment.',
     component: DoctorAshvini,
@@ -103,9 +108,9 @@ export const routes: RouteDef[] = [
   },
   {
     path: '/conditions',
-    title: 'Brain & Spine Conditions Treated | Neurosurgeon in Mumbai',
+    title: 'Brain & Spine Conditions & Specialty Centres | 360 Brain & Spine, Mumbai',
     description:
-      'Stroke, brain aneurysm, brain haemorrhage, AVM, cerebrovascular disorders, brain tumours and spine disorders — symptoms, diagnosis and treatment by Dr. Nitin Naikwade, Mumbai.',
+      'Six specialty centres at 360 Brain & Spine, Mumbai: stroke & neurovascular, brain tumour, spine, epilepsy surgery, paediatric neurosurgery and cerebrovascular surgery — symptoms, diagnosis and treatment.',
     component: Conditions,
     priority: '0.9',
   },
@@ -118,7 +123,7 @@ export const routes: RouteDef[] = [
   })),
   {
     path: '/patient-education',
-    title: 'Patient Education | Brain & Spine Articles — Dr. Nitin Naikwade',
+    title: 'Patient Education | Brain & Spine Articles — 360 Brain & Spine',
     description:
       'Patient-friendly articles on stroke golden hour, brain aneurysm coiling vs clipping, AVM treatment, hybrid neurosurgery and minimally invasive spine surgery.',
     component: PatientEducation,
@@ -126,14 +131,14 @@ export const routes: RouteDef[] = [
   },
   ...articles.map((a) => ({
     path: `/patient-education/${a.slug}`,
-    title: `${a.title} | Dr. Nitin Naikwade`,
+    title: `${a.title} | 360 Brain & Spine`,
     description: a.description,
     component: ArticlePage,
     priority: '0.7',
   })),
   {
     path: '/videos',
-    title: 'Latest Videos & Instagram Reels | Dr. Nitin Naikwade',
+    title: 'Latest Videos & Instagram Reels | 360 Brain & Spine',
     description:
       'Patient-education reels by Dr. Nitin Naikwade (@dr.nitin_hybridneurosurgeon): stenting in stroke, brain aneurysm coiling, brain tumour awareness in simple language.',
     component: Videos,
@@ -141,14 +146,14 @@ export const routes: RouteDef[] = [
   },
   ...reels.map((r) => ({
     path: `/videos/${r.slug}`,
-    title: `${r.title} | Video — Dr. Nitin Naikwade`,
+    title: `${r.title} | Video — 360 Brain & Spine`,
     description: r.description,
     component: VideoPage,
     priority: '0.7',
   })),
   {
     path: '/book-appointment',
-    title: 'Book an Appointment | Neurosurgeon in Mumbai — Dr. Nitin Naikwade',
+    title: 'Book an Appointment | 360 Brain & Spine, Mumbai',
     description:
       'Book an in-person OPD appointment in Mumbai or a video consultation from anywhere in India. Daily 7–10 PM IST, by prior appointment, confirmed on WhatsApp.',
     component: BookAppointment,
@@ -156,7 +161,7 @@ export const routes: RouteDef[] = [
   },
   {
     path: '/video-consultation',
-    title: 'Online Video Consultation — Neurosurgeon, Pan-India | Dr. Nitin Naikwade',
+    title: 'Online Video Consultation — Neurosurgeon, Pan-India | 360 Brain & Spine',
     description:
       'Neurosurgeon online consultation across India: second opinions on brain/spine scans and reports, daily 7–10 PM by prior appointment. Book a slot, share reports on WhatsApp, get a clear plan.',
     component: VideoConsultation,
@@ -164,9 +169,9 @@ export const routes: RouteDef[] = [
   },
   {
     path: '/contact',
-    title: 'Contact Dr. Nitin Naikwade | Neurosurgeon in Mumbai',
+    title: 'Contact | 360 Brain & Spine, Mumbai',
     description:
-      'Contact Dr. Nitin Naikwade: call or WhatsApp +91 98230 12307, email nitinnaikwade100@gmail.com. In-person Mumbai by prior appointment; video consultation pan-India daily 7–10 PM.',
+      'Contact 360 Brain & Spine, Mumbai: call or WhatsApp +91 98230 12307, email nitinnaikwade100@gmail.com. In-person Mumbai by prior appointment; video consultation pan-India daily 7–10 PM.',
     component: Contact,
     priority: '0.8',
   },
@@ -174,7 +179,7 @@ export const routes: RouteDef[] = [
 
 export const notFoundRoute: RouteDef = {
   path: '*',
-  title: 'Page Not Found | Dr. Nitin Naikwade',
+  title: 'Page Not Found | 360 Brain & Spine',
   description: 'The page you are looking for may have moved.',
   component: NotFound,
   priority: '0.1',

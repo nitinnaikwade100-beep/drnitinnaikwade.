@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { conditions, treatments, conditionsHubImage } from '../data/site';
 import { Reveal } from '../components/effects';
+import { CentreCards } from '../components/centres';
 import { Breadcrumbs, CtaBand, EmergencyBanner, SectionHeading } from '../components/layout';
 
 export default function Conditions() {
@@ -11,9 +12,9 @@ export default function Conditions() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Conditions', path: '/conditions' }]} />
           <SectionHeading
-            eyebrow="Brain & Spine Conditions"
-            title="Conditions Treated by Our Neurosurgical Team"
-            intro="Neurosurgical and neuroendovascular care in Mumbai by Dr. Nitin Naikwade and Dr. Ashvini Mahamuni (Naikwade) — stroke, brain aneurysm, brain haemorrhage, epilepsy, pediatric neurosurgery, cerebrovascular disorders and complex spine conditions, with video consultation and second opinions across India."
+            eyebrow="360 Brain & Spine · Specialty Centres"
+            title="Choose Your Area of Care"
+            intro="Six specialty centres in Mumbai, led by Dr. Nitin Naikwade and Dr. Ashvini Mahamuni (Naikwade) — stroke & neurovascular, brain tumour, spine, epilepsy, paediatric and cerebrovascular care, with video consultation and second opinions across India."
           />
           <div className="mb-10 overflow-hidden rounded-3xl bg-navy-950">
             <img
@@ -28,6 +29,8 @@ export default function Conditions() {
           <div className="mb-10">
             <EmergencyBanner />
           </div>
+          <CentreCards />
+          <h2 className="text-3xl sm:text-4xl font-semibold mt-16 mb-8">All Conditions Treated</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {conditions.map((c, i) => (
               <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">

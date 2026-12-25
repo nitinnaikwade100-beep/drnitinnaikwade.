@@ -12,7 +12,7 @@ export default function BookAppointment() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
             <SectionHeading
-              eyebrow="Book an Appointment"
+              eyebrow="360 Brain & Spine · Book an Appointment"
               title="Book an OPD or Video Consultation"
               intro="Choose in-person consultation in Mumbai or video consultation from anywhere in India. Appointments are by prior appointment only, daily 7–10 PM IST."
             />

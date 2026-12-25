@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck, GraduationCap, Instagram, MonitorSmartphone, Phone, Video } from 'lucide-react';
-import { doctor, conditions, treatments, reels, expertiseAreas } from '../data/site';
+import { doctor, treatments, reels, expertiseAreas } from '../data/site';
 import { articles } from '../data/articles';
 import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
 import { Reveal, VesselCanvas } from '../components/effects';
 import { DoctorCards } from '../components/doctors';
+import { CentreCards, SpecialtyNavigator } from '../components/centres';
 
 const homeFaqs = [
   {
@@ -17,7 +18,7 @@ const homeFaqs = [
   },
   {
     q: 'Where can I see Dr. Naikwade in person?',
-    a: 'In-person consultations are in Mumbai, by prior appointment. Call or WhatsApp +91 98230 12307 to schedule. For emergencies such as stroke symptoms, call 112 or go to the nearest hospital immediately.',
+    a: 'In-person consultations at 360 Brain & Spine are in Mumbai, by prior appointment. Call or WhatsApp +91 98230 12307 to schedule. For emergencies such as stroke symptoms, call 112 or go to the nearest hospital immediately.',
   },
   {
     q: 'What does "hybrid neurosurgeon" mean?',
@@ -37,27 +38,31 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <p className="text-sm font-semibold tracking-[0.14em] uppercase text-teal-300 mb-4">
-              Neurosurgeon in Mumbai · Video Consultation Across India
+              360 Brain &amp; Spine · Mumbai · Video Consultation Across India
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-semibold text-white">
               Advanced Brain, Spine &amp; Neuroendovascular Care
             </h1>
             <p className="mt-5 text-lg sm:text-xl text-navy-100 leading-relaxed">
-              Expert neurosurgical care with advanced endovascular treatment options for brain, spine and
-              cerebrovascular conditions.
+              A comprehensive neurosurgical &amp; neurovascular centre for stroke, brain tumour, spine, epilepsy and
+              paediatric neurosurgery. <span className="font-semibold text-white">Two Experts. One Team.</span>
             </p>
-            <p className="mt-6 text-lg">
-              <span className="font-serif font-semibold text-white text-xl">{doctor.name}</span>
-              <span className="block text-teal-300 font-medium mt-1">{doctor.title}</span>
-              <span className="block text-navy-100 mt-1">{doctor.qualifications} · {doctor.fellowship}</span>
-              <span className="block text-navy-100 mt-3">
-                Practising with{' '}
-                <Link to="/doctors/dr-ashvini-mahamuni" className="font-semibold text-white underline decoration-teal-300 underline-offset-4 hover:text-teal-300">
+            <div className="mt-6 grid sm:grid-cols-2 gap-4">
+              <p>
+                <Link to="/doctors/dr-nitin-naikwade" className="font-serif font-semibold text-white text-xl hover:text-teal-300">
+                  Dr. Nitin Naikwade
+                </Link>
+                <span className="block text-teal-300 font-medium mt-1">Hybrid Neurosurgeon | Neuroendovascular Specialist</span>
+                <span className="block text-navy-100 mt-1">Endovascular · Stroke &amp; aneurysm · Brain tumour · Spine</span>
+              </p>
+              <p>
+                <Link to="/doctors/dr-ashvini-mahamuni" className="font-serif font-semibold text-white text-xl hover:text-teal-300">
                   Dr. Ashvini Mahamuni (Naikwade)
-                </Link>{' '}
-                — epilepsy, cerebrovascular &amp; pediatric neurosurgery.
-              </span>
-            </p>
+                </Link>
+                <span className="block text-teal-300 font-medium mt-1">Neurosurgeon</span>
+                <span className="block text-navy-100 mt-1">Epilepsy · Paediatric neurosurgery · Cerebrovascular · Microvascular</span>
+              </p>
+            </div>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
                 to="/book-appointment"
@@ -76,14 +81,22 @@ export default function Home() {
               <Phone className="w-5 h-5 text-teal-300" aria-hidden /> {doctor.phoneDisplay}
             </a>
           </div>
-          <div className="relative">
+          <div className="relative grid grid-cols-2 gap-4 max-w-lg mx-auto lg:max-w-none w-full">
             <img
               src={doctor.photo}
               alt={doctor.photoAlt}
               width={900}
               height={1100}
               fetchPriority="high"
-              className="w-full max-w-md mx-auto lg:max-w-none aspect-[4/5] object-cover object-top rounded-3xl"
+              className="w-full aspect-[3/4] object-cover object-top rounded-3xl"
+            />
+            <img
+              src="/images/dr-ashvini.jpg"
+              alt="Dr. Ashvini Mahamuni (Naikwade), neurosurgeon specialising in epilepsy, cerebrovascular and pediatric neurosurgery in Mumbai"
+              width={900}
+              height={1100}
+              fetchPriority="high"
+              className="w-full aspect-[3/4] object-cover object-top rounded-3xl mt-8"
             />
           </div>
         </div>
@@ -97,9 +110,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12">
           <div>
             <SectionHeading
-              eyebrow="Professional Credibility"
+              eyebrow="360 Brain & Spine"
               title="Dual-Trained in Surgery and Endovascular Intervention"
-              intro="Most brain blood-vessel conditions can be treated two ways — open surgery or from inside the vessel. Dr. Naikwade is trained in both, so your treatment plan is chosen for your anatomy, not limited by one technique."
+              intro="Most brain blood-vessel conditions can be treated two ways — open surgery or from inside the vessel. At 360 Brain & Spine both perspectives sit at the same table, so your treatment plan is chosen for your anatomy, not limited by one technique."
             />
             <div className="flex gap-4 items-start bg-surface border border-line rounded-2xl p-5">
               <GraduationCap className="w-8 h-8 text-teal-brand shrink-0" aria-hidden />
@@ -130,41 +143,24 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <SectionHeading
             eyebrow="Our Doctors"
-            title="A Husband-Wife Neurosurgical Team"
-            intro="Complementary expertise under one roof: hybrid neuroendovascular care, epilepsy surgery, cerebrovascular, pediatric and microvascular neurosurgery — discussed together before any decision."
+            title="Two Experts. One Team."
+            intro="A husband-wife neurosurgical team with complementary expertise: hybrid neuroendovascular care, epilepsy surgery, cerebrovascular, paediatric and microvascular neurosurgery — discussed together before any decision."
           />
           <DoctorCards />
         </div>
       </section>
 
-      {/* CONDITIONS */}
+      {/* SPECIALTY CENTRES */}
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <SectionHeading
-            eyebrow="Conditions Treated"
-            title="Brain & Spine Conditions"
-            intro="Clear, patient-friendly information on each condition — symptoms, diagnosis, treatment options and when to consult a neurosurgeon."
+            eyebrow="Specialty Centres"
+            title="Choose Your Area of Care"
+            intro="Six specialty centres under one brand — each led by the specialist whose expertise fits your condition, with clear information on symptoms, diagnosis and treatment."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {conditions.map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">
-                <Link
-                  to={c.path}
-                  className="card-lift group flex h-full flex-col overflow-hidden bg-white border border-line rounded-2xl hover:border-teal-brand"
-                >
-                  <span className="block overflow-hidden aspect-[16/9] bg-navy-950">
-                    <img src={c.image} alt={c.imageAlt} width={1280} height={720} loading="lazy" className="card-img h-full w-full object-cover" />
-                  </span>
-                  <span className="flex flex-1 flex-col p-6">
-                    <h3 className="text-2xl font-semibold group-hover:text-teal-dark">{c.title}</h3>
-                    <p className="mt-3 text-muted">{c.short}</p>
-                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark">
-                      Learn more <ArrowRight className="w-4 h-4" aria-hidden />
-                    </span>
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+          <CentreCards />
+          <div className="mt-10">
+            <SpecialtyNavigator />
           </div>
         </div>
       </section>
@@ -203,7 +199,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Online Video Consultation"
               title="Expert Neurosurgical Consultation. Wherever You Are in India."
-              intro="No travel, no waiting room. Discuss your reports, scans and treatment options with Dr. Naikwade from your home — by prior appointment, daily 7–10 PM."
+              intro="No travel, no waiting room. Discuss your reports, scans and treatment options with our specialists from your home — by prior appointment, daily 7–10 PM."
             />
             <ol className="space-y-5">
               {[
@@ -310,7 +306,7 @@ export default function Home() {
       <section className="py-14 sm:py-16 bg-teal-light">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-xl font-semibold">Mumbai Practice</h3>
+            <h3 className="text-xl font-semibold">360 Brain &amp; Spine — Mumbai</h3>
             <p className="mt-2 text-muted">In-person consultations in Mumbai, by prior appointment. Hospital/clinic setup details will be announced here.</p>
           </div>
           <div>

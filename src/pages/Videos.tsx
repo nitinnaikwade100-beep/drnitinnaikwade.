@@ -10,7 +10,7 @@ export default function Videos() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Videos', path: '/videos' }]} />
           <SectionHeading
-            eyebrow="Latest Videos & Instagram Reels"
+            eyebrow="360 Brain & Spine · Latest Videos & Instagram Reels"
             title="Brain & Spine, Explained on Video"
             intro={`Short patient-education reels from ${doctor.instagramHandle} — stroke, brain aneurysm and brain tumour awareness in simple language.`}
           />

@@ -10,9 +10,9 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Contact', path: '/contact' }]} />
           <SectionHeading
-            eyebrow="Contact & Clinic"
-            title="Contact Dr. Nitin Naikwade"
-            intro="Neurosurgeon in Mumbai for in-person consultation by prior appointment, and video consultation across India daily 7–10 PM."
+            eyebrow="360 Brain & Spine · Contact"
+            title="Contact 360 Brain & Spine"
+            intro="360 Brain & Spine — comprehensive neurosurgical & neurovascular centre in Mumbai. In-person consultation by prior appointment, and video consultation across India daily 7–10 PM."
           />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             <a href={doctor.phoneHref} className="border border-line rounded-3xl p-7 hover:border-teal-brand transition-colors bg-white">
@@ -22,7 +22,7 @@ export default function Contact() {
               <p className="text-muted">For appointments and enquiries</p>
             </a>
             <a
-              href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello Dr. Nitin Naikwade, I would like to enquire about a consultation.')}`}
+              href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello 360 Brain & Spine, I would like to enquire about a consultation.')}`}
               target="_blank"
               rel="noreferrer"
               className="border border-line rounded-3xl p-7 hover:border-teal-brand transition-colors bg-white"

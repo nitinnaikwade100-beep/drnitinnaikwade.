@@ -10,7 +10,7 @@ export default function PatientEducation() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Patient Education', path: '/patient-education' }]} />
           <SectionHeading
-            eyebrow="Patient Education"
+            eyebrow="360 Brain & Spine · Patient Education"
             title="Understand Your Brain & Spine Health"
             intro="Original articles by Dr. Nitin Naikwade explaining stroke, brain aneurysm, AVM, hybrid neurosurgery and spine care in simple, honest language."
           />

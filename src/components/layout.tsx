@@ -14,7 +14,7 @@ import {
   Phone,
   X,
 } from 'lucide-react';
-import { doctor, navLinks, conditions, EMERGENCY_TEXT, DISCLAIMER, SITE_URL } from '../data/site';
+import { brand, doctor, doctors, navLinks, conditions, EMERGENCY_TEXT, DISCLAIMER, SITE_URL } from '../data/site';
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -192,14 +192,14 @@ export function Navbar() {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between gap-4 h-[72px]">
-          <Link to="/" className="flex items-center gap-3 shrink-0">
-            <img src="/logo.png" alt="" width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
+          <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="360 Brain & Spine — home">
+            <img src={brand.logoMark} alt={brand.logoAlt} width={40} height={50} className="h-12 w-auto shrink-0" />
             <span className="min-w-0">
               <span className="block font-serif font-semibold text-navy-900 text-lg leading-tight truncate">
-                Dr. Nitin Naikwade
+                360 Brain &amp; Spine
               </span>
               <span className="block text-[11px] font-semibold tracking-[0.12em] uppercase text-teal-brand truncate">
-                Hybrid Neurosurgeon
+                Two Experts. One Team.
               </span>
             </span>
           </Link>
@@ -314,14 +314,24 @@ export function Footer() {
     <footer className="bg-navy-950 text-navy-100 pb-24 lg:pb-0">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-serif text-xl font-semibold text-white">Dr. Nitin Naikwade</p>
+          <div className="inline-block bg-white rounded-2xl px-4 py-3">
+            <img src={brand.logo} alt={brand.logoAlt} width={800} height={636} loading="lazy" className="w-44 h-auto" />
+          </div>
+          <p className="mt-4 font-serif text-xl font-semibold text-white">360 Brain &amp; Spine</p>
           <p className="mt-1 text-sm font-semibold tracking-[0.1em] uppercase text-teal-300">
-            Hybrid Neurosurgeon | Neuroendovascular Specialist
+            Two Experts. One Team.
           </p>
+          <p className="mt-1 text-sm text-navy-100">{brand.descriptor}, Mumbai.</p>
           <p className="mt-4 text-[15px] leading-relaxed">
-            {doctor.qualifications}. {doctor.fellowship}. Practising with Dr. Ashvini Mahamuni (Naikwade) — epilepsy,
-            cerebrovascular, pediatric and microvascular neurosurgery. Advanced brain, spine and neuroendovascular
-            care in Mumbai, with video consultations across India.
+            <Link to={doctors[0].path} className="font-semibold text-white hover:text-teal-300">{doctors[0].name}</Link>
+            {' — '}{doctors[0].title}. {doctor.qualifications}. {doctor.fellowship}.
+          </p>
+          <p className="mt-3 text-[15px] leading-relaxed">
+            <Link to={doctors[1].path} className="font-semibold text-white hover:text-teal-300">{doctors[1].name}</Link>
+            {' — '}{doctors[1].title}. {doctors[1].qualifications}.
+          </p>
+          <p className="mt-3 text-[15px] leading-relaxed">
+            Advanced brain, spine and neuroendovascular care in Mumbai, with video consultations across India.
           </p>
           <div className="mt-5 flex gap-3">
             {[
@@ -384,7 +394,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 text-sm space-y-2">
           <p>{DISCLAIMER}</p>
-          <p>© {new Date().getFullYear()} Dr. Nitin Naikwade. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} 360 Brain &amp; Spine — Dr. Nitin Naikwade &amp; Dr. Ashvini Mahamuni (Naikwade). All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -398,7 +408,7 @@ export function MobileBottomBar() {
         <Phone className="w-5 h-5 text-teal-brand" aria-hidden /> Call
       </a>
       <a
-        href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello Dr. Nitin Naikwade, I would like to enquire about a consultation.')}`}
+        href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello 360 Brain & Spine, I would like to enquire about a consultation.')}`}
         target="_blank"
         rel="noreferrer"
         className="flex flex-col items-center gap-0.5 py-2.5 min-h-[56px] justify-center text-navy-900 border-x border-line"
@@ -415,7 +425,7 @@ export function MobileBottomBar() {
 export function WhatsAppFloat() {
   return (
     <a
-      href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello Dr. Nitin Naikwade, I would like to enquire about a consultation.')}`}
+      href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello 360 Brain & Spine, I would like to enquire about a consultation.')}`}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"

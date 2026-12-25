@@ -602,4 +602,83 @@ export const conditionPages: Record<string, ConditionPage> = {
       { label: 'Book a video consultation', path: '/video-consultation' },
     ],
   },
+  'brain-tumour': {
+    slug: 'brain-tumour',
+    h1: 'Brain Tumour Treatment in Mumbai',
+    intro: [
+      'A brain tumour is an abnormal growth of cells inside the skull. Tumours may be benign (slow-growing, non-cancerous) or malignant, and they may start in the brain itself or spread from elsewhere in the body. Because the skull is a closed box, even a benign tumour can cause serious problems by pressing on the brain — which is why every brain tumour needs a careful, individual plan rather than a rushed decision.',
+      'At 360 Brain & Spine in Mumbai, brain tumours are evaluated jointly by Dr. Nitin Naikwade and Dr. Ashvini Mahamuni (Naikwade). Your MRI is reviewed in detail, the likely type and location of the tumour are explained in simple language, and the options — observation with repeat imaging, biopsy, surgical removal, or referral for radiation and medical oncology — are discussed honestly, including when surgery is not the right first step.',
+    ],
+    symptoms: [
+      'Headache that is new, progressively worsening, worse in the morning, or wakes you from sleep',
+      'Seizures (fits) for the first time in adult life',
+      'Weakness, numbness or clumsiness of the arm or leg, usually on one side',
+      'Difficulty speaking, understanding speech, or finding words',
+      'Vision changes — blurring, double vision, or loss of part of the visual field',
+      'Changes in personality, behaviour, memory or concentration noticed by family',
+      'Vomiting without nausea, imbalance, or difficulty walking',
+    ],
+    diagnosis: [
+      'MRI brain with contrast is the key investigation — it shows the tumour’s size, location and relationship to important brain areas and blood vessels.',
+      'Advanced MRI sequences (perfusion, spectroscopy, functional MRI or tractography) in selected patients to plan safe surgery.',
+      'CT scan when MRI is not possible, or to look for calcification and bone involvement.',
+      'Blood tests and, where needed, body imaging to check whether the tumour has spread from elsewhere.',
+      'Biopsy or surgical removal provides tissue for histopathology — the final diagnosis of tumour type and grade is made only after this report.',
+    ],
+    treatments: [
+      {
+        title: 'Microsurgical Tumour Removal',
+        desc: 'Removal of the tumour under an operating microscope, aiming for maximum safe removal while protecting speech, movement and vision. The extent of removal depends on the tumour’s type and location and is discussed before surgery.',
+      },
+      {
+        title: 'Biopsy',
+        desc: 'When a tumour lies deep or in a critical area, a small tissue sample is taken first to identify its type. Treatment is then planned on the basis of the pathology report rather than guesswork.',
+      },
+      {
+        title: 'Endovascular Embolization (Selected Tumours)',
+        desc: 'Some tumours have a rich blood supply. Blocking the feeding vessels from inside, through a catheter, before surgery can reduce blood loss and make removal safer. As a hybrid neurosurgeon, Dr. Naikwade can combine embolization and surgery in one treatment plan.',
+      },
+      {
+        title: 'Observation With Serial Imaging',
+        desc: 'Small, slow-growing tumours without symptoms are sometimes best watched with repeat MRI at planned intervals, avoiding surgery until — and unless — it becomes necessary.',
+      },
+      {
+        title: 'Radiation & Medical Oncology Referral',
+        desc: 'Many tumours need radiotherapy, chemotherapy or targeted therapy after surgery, and some are treated primarily without surgery. We coordinate referral and follow-up so your treatment does not stop at the operation.',
+      },
+    ],
+    whenToConsult: [
+      'As soon as a brain tumour is reported on a CT or MRI — even if you feel well. Early evaluation gives the widest range of options.',
+      'For a second opinion before brain surgery, especially if you have been told the tumour is inoperable or surgery is very high risk.',
+      'If headache is worsening, seizures have started, or weakness or speech difficulty is progressing — do not wait for a routine appointment; seek urgent care.',
+      'For follow-up planning after tumour surgery, including review of histopathology and decisions about further treatment.',
+    ],
+    marathi:
+      'मेंदूतील गाठ म्हणजे मेंदूत वाढणारी असामान्य पेशींची वाढ. ती सौम्य (हळू वाढणारी) किंवा घातक असू शकते. सतत वाढणारी डोकेदुखी, पहिल्यांदाच फिट्स येणे, हात-पायात अशक्तपणा किंवा बोलायला त्रास अशी लक्षणे दिसल्यास MRI तपासणी करून घ्या. प्रत्येक गाठीवर लगेच शस्त्रक्रिया लागतेच असे नाही — गाठीचा प्रकार व जागा पाहून योग्य निर्णय घेतला जातो.',
+    faqs: [
+      {
+        q: 'Does every brain tumour need surgery?',
+        a: 'No. Small, slow-growing tumours without symptoms may be observed with repeat MRI. Some tumours are treated mainly with radiation or medicines. Surgery is advised when the tumour is causing symptoms, growing, or when tissue diagnosis will change treatment.',
+      },
+      {
+        q: 'Can a brain tumour be cured?',
+        a: 'It depends on the type and grade of the tumour. Many benign tumours can be completely removed. Malignant tumours usually need combined treatment and long-term follow-up. Your doctors will explain what is realistic in your case after reviewing the MRI and, where available, the pathology report.',
+      },
+      {
+        q: 'What are the risks of brain tumour surgery?',
+        a: 'Risks depend on the tumour’s location and include bleeding, infection, seizures, and weakness or speech difficulty if the tumour lies near critical brain areas. These risks, and how they are minimised, are discussed in detail before any surgery. No outcome can be guaranteed.',
+      },
+      {
+        q: 'Can I take a second opinion by video consultation?',
+        a: 'Yes. Video consultations are available across India by prior appointment, daily 7–10 PM. Share your MRI images and reports on WhatsApp before the call so the discussion is specific to your scan.',
+      },
+    ],
+    related: [
+      { label: 'About Dr. Nitin Naikwade', path: '/doctors/dr-nitin-naikwade' },
+      { label: 'About Dr. Ashvini Mahamuni (Naikwade)', path: '/doctors/dr-ashvini-mahamuni' },
+      { label: 'Pediatric neurosurgery', path: '/pediatric-neurosurgery' },
+      { label: 'Epilepsy surgery', path: '/epilepsy-surgery' },
+      { label: 'Book a video consultation', path: '/video-consultation' },
+    ],
+  },
 };

@@ -17,14 +17,15 @@ function headTags(route) {
     `<meta name="description" content="${esc(route.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="360 Brain &amp; Spine" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
     `<meta property="og:description" content="${esc(route.description)}" />`,
-    `<meta property="og:image" content="${SITE_URL}/images/hero1.jpg" />`,
+    `<meta property="og:image" content="${SITE_URL}/images/dr-nitin-scrubs.jpg" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(route.title)}" />`,
     `<meta name="twitter:description" content="${esc(route.description)}" />`,
-    `<meta name="twitter:image" content="${SITE_URL}/images/hero1.jpg" />`,
+    `<meta name="twitter:image" content="${SITE_URL}/images/dr-nitin-scrubs.jpg" />`,
   ].join('\n    ');
 }
 

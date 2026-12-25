@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="_aBkDi8U-7Yf6x8mpryYiEeJCa-P3jxp0gvXiiZ1jS8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,9 +16,47 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@type": "MedicalOrganization",
+      "@id": "https://drnitinnaikwade.netlify.app/#organization",
+      "name": "360 Brain & Spine",
+      "slogan": "Two Experts. One Team.",
+      "description": "360 Brain & Spine is a comprehensive neurosurgical & neurovascular centre in Mumbai, run jointly by husband-and-wife neurosurgeons Dr. Nitin Naikwade and Dr. Ashvini Mahamuni (Naikwade). Specialty centres for stroke & neurovascular care, brain tumour, spine, epilepsy surgery, paediatric neurosurgery and cerebrovascular surgery, with video consultations across India.",
+      "logo": "https://drnitinnaikwade.netlify.app/images/logo-360.png",
+      "image": "https://drnitinnaikwade.netlify.app/images/logo-360.png",
+      "url": "https://drnitinnaikwade.netlify.app/",
+      "telephone": "+919823012307",
+      "email": "nitinnaikwade100@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "medicalSpecialty": [
+        "https://schema.org/Neurologic",
+        "https://schema.org/Surgical"
+      ],
+      "founder": [
+        { "@id": "https://drnitinnaikwade.netlify.app/#physician" },
+        { "@id": "https://drnitinnaikwade.netlify.app/#physician-ashvini" }
+      ],
+      "member": [
+        { "@id": "https://drnitinnaikwade.netlify.app/#physician" },
+        { "@id": "https://drnitinnaikwade.netlify.app/#physician-ashvini" }
+      ],
+      "sameAs": [
+        "https://instagram.com/dr.nitin_hybridneurosurgeon",
+        "https://www.linkedin.com/in/drnitinnaikwade"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
       "@type": "Physician",
       "@id": "https://drnitinnaikwade.netlify.app/#physician",
       "name": "Dr. Nitin Naikwade",
+      "worksFor": { "@id": "https://drnitinnaikwade.netlify.app/#organization" },
       "jobTitle": "Hybrid Neurosurgeon | Neuroendovascular Specialist",
       "description": "Dr. Nitin Naikwade is a hybrid neurosurgeon in Mumbai, dual-trained in open microsurgical neurosurgery and neuroendovascular intervention. He treats stroke, brain aneurysms, brain haemorrhage, cerebrovascular disorders and complex spine conditions. Video consultations are available across India by prior appointment.",
       "image": "https://drnitinnaikwade.netlify.app/images/dr-nitin-scrubs.jpg",
@@ -56,6 +95,7 @@
       "@type": "Physician",
       "@id": "https://drnitinnaikwade.netlify.app/#physician-ashvini",
       "name": "Dr. Ashvini Mahamuni (Naikwade)",
+      "worksFor": { "@id": "https://drnitinnaikwade.netlify.app/#organization" },
       "jobTitle": "Neurosurgeon | Epilepsy, Cerebrovascular & Pediatric Neurosurgery",
       "description": "Dr. Ashvini Mahamuni (Naikwade) is a neurosurgeon in Mumbai specialising in epilepsy surgery, cerebrovascular neurosurgery, pediatric neurosurgery and microvascular neurosurgery. MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai). Consultations by prior appointment, including video consultation across India.",
       "image": "https://drnitinnaikwade.netlify.app/images/dr-ashvini.jpg",

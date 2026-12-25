@@ -1,5 +1,14 @@
 export const SITE_URL = 'https://drnitinnaikwade.netlify.app';
 
+export const brand = {
+  name: '360 Brain & Spine',
+  tagline: 'Two Experts. One Team.',
+  descriptor: 'Comprehensive Neurosurgical & Neurovascular Centre',
+  logo: '/images/logo-360.png',
+  logoAlt: '360 Brain & Spine logo',
+  logoMark: '/images/logo-360-mark.png',
+};
+
 export const doctor = {
   name: 'Dr. Nitin Naikwade',
   title: 'Hybrid Neurosurgeon | Neuroendovascular Specialist',
@@ -89,6 +98,7 @@ export const conditionDoctors: Record<string, DoctorId[]> = {
   'spine-disorders': ['nitin'],
   'epilepsy-surgery': ['ashvini'],
   'pediatric-neurosurgery': ['ashvini'],
+  'brain-tumour': ['nitin', 'ashvini'],
 };
 
 export interface ConditionSummary {
@@ -178,6 +188,100 @@ export const conditions: ConditionSummary[] = [
     image: '/images/conditions/pediatric-neurosurgery.jpg',
     imageAlt: 'Medical illustration of a child brain and spinal cord with glowing neural pathways',
   },
+  {
+    slug: 'brain-tumour',
+    path: '/brain-tumour',
+    title: 'Brain Tumour',
+    short:
+      'Evaluation and surgical treatment of brain tumours — MRI review, second opinions and a clear plan for surgery, observation or further treatment.',
+    image: '/images/conditions/brain-tumour.jpg',
+    imageAlt: 'Medical illustration of a brain tumour highlighted within brain tissue with glowing cerebral blood vessels',
+  },
+];
+
+export interface Centre {
+  number: string;
+  title: string;
+  desc: string;
+  path: string;
+  image: string;
+  imageAlt: string;
+  doctorIds: DoctorId[];
+  links: { label: string; path: string }[];
+}
+
+/** Six specialty centres of 360 Brain & Spine. */
+export const centres: Centre[] = [
+  {
+    number: '01',
+    title: 'Stroke & Neurovascular Centre',
+    desc: 'Ischaemic stroke, mechanical thrombectomy, brain aneurysm and AVM, cerebral angiography, carotid and intracranial stenting.',
+    path: '/stroke-treatment',
+    image: '/images/conditions/stroke-treatment.jpg',
+    imageAlt: 'Medical illustration of a brain stroke, showing a blood clot blocking a cerebral artery',
+    doctorIds: ['nitin'],
+    links: [
+      { label: 'Stroke treatment', path: '/stroke-treatment' },
+      { label: 'Mechanical thrombectomy', path: '/mechanical-thrombectomy' },
+      { label: 'Neuroendovascular surgery', path: '/neuroendovascular-surgery' },
+    ],
+  },
+  {
+    number: '02',
+    title: 'Brain Tumour Centre',
+    desc: 'Brain tumour evaluation, MRI/CT review, surgical treatment planning, second opinions and post-operative follow-up.',
+    path: '/brain-tumour',
+    image: '/images/conditions/brain-tumour.jpg',
+    imageAlt: 'Medical illustration of a brain tumour highlighted within brain tissue with glowing cerebral blood vessels',
+    doctorIds: ['nitin', 'ashvini'],
+    links: [
+      { label: 'Brain tumour care', path: '/brain-tumour' },
+      { label: 'Second opinion by video', path: '/video-consultation' },
+    ],
+  },
+  {
+    number: '03',
+    title: 'Spine Centre',
+    desc: 'Slip disc and sciatica, cervical and lumbar spine disorders, spinal canal stenosis, spinal tumours and minimally invasive spine surgery assessment.',
+    path: '/spine-disorders',
+    image: '/images/conditions/spine-disorders.jpg',
+    imageAlt: 'Medical illustration of lumbar spine vertebrae with a slipped disc pressing on a nerve',
+    doctorIds: ['nitin'],
+    links: [{ label: 'Spine disorders', path: '/spine-disorders' }],
+  },
+  {
+    number: '04',
+    title: 'Epilepsy & Epilepsy Surgery Centre',
+    desc: 'Seizure evaluation, drug-resistant epilepsy assessment, MRI and EEG review, and epilepsy surgery evaluation.',
+    path: '/epilepsy-surgery',
+    image: '/images/conditions/epilepsy-surgery.jpg',
+    imageAlt: 'Medical illustration of a brain with highlighted temporal lobe electrical activity in epilepsy',
+    doctorIds: ['ashvini'],
+    links: [{ label: 'Epilepsy surgery', path: '/epilepsy-surgery' }],
+  },
+  {
+    number: '05',
+    title: 'Paediatric Neurosurgery Centre',
+    desc: 'Hydrocephalus, congenital brain and spine conditions, paediatric brain tumours, craniosynostosis and paediatric second opinions.',
+    path: '/pediatric-neurosurgery',
+    image: '/images/conditions/pediatric-neurosurgery.jpg',
+    imageAlt: 'Medical illustration of a child brain and spinal cord with glowing neural pathways',
+    doctorIds: ['ashvini'],
+    links: [{ label: 'Pediatric neurosurgery', path: '/pediatric-neurosurgery' }],
+  },
+  {
+    number: '06',
+    title: 'Cerebrovascular Surgery Centre',
+    desc: 'Brain aneurysm and vascular malformation evaluation, brain haemorrhage care, and joint surgical–endovascular treatment planning.',
+    path: '/brain-aneurysm',
+    image: '/images/conditions/brain-aneurysm.jpg',
+    imageAlt: 'Medical illustration of a brain aneurysm, a balloon-like bulge in a cerebral artery wall',
+    doctorIds: ['nitin', 'ashvini'],
+    links: [
+      { label: 'Brain aneurysm', path: '/brain-aneurysm' },
+      { label: 'Brain haemorrhage', path: '/brain-haemorrhage' },
+    ],
+  },
 ];
 
 export const treatments = [
@@ -204,7 +308,7 @@ export const treatments = [
   {
     title: 'Microsurgical Neurosurgery',
     desc: 'Open brain surgery under the microscope for tumours, haemorrhage, aneurysm clipping and complex conditions.',
-    path: '/conditions',
+    path: '/brain-tumour',
   },
   {
     title: 'Advanced Spine Procedures',
@@ -251,8 +355,8 @@ export const reels: Reel[] = [
     topic: 'Brain Tumour Awareness',
     description:
       'A 42-year-old with persistent headache assumed it was migraine — imaging revealed a brain tumour. Dr. Nitin Naikwade explains which headache warning signs should never be ignored and when a brain scan becomes essential.',
-    relatedPath: '/conditions',
-    relatedLabel: 'Brain & spine conditions treated',
+    relatedPath: '/brain-tumour',
+    relatedLabel: 'Brain tumour care in Mumbai',
   },
 ];
 
