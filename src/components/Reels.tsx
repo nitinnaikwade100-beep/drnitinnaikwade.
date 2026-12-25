@@ -10,7 +10,9 @@ import { Instagram, Play } from 'lucide-react';
  * Real embeds then replace the placeholder cards automatically.
  */
 const REELS: { code: string; title: string }[] = [
-  // { code: 'REEL_CODE_HERE', title: 'Stroke: The Golden Hour' },
+  { code: 'DgdJkE6BBJA', title: 'Stenting in Stroke — How a Half-Inch Stent Stops a Stroke' },
+  { code: 'DgfgUe6oIOK', title: 'Brain Aneurysm Closed Without Opening the Skull' },
+  { code: 'DhQ27i7Ra6S', title: 'Age 42: The Headache That Hid a Brain Tumor' },
 ];
 
 const INSTAGRAM_PROFILE = 'https://instagram.com/dr.nitin_hybridneurosurgeon';
