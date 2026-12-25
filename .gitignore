@@ -2,3 +2,5 @@
 node_modules/
 dist/
 preview-shots/
+dist-server/
+preview-shots-v2/

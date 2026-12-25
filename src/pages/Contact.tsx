@@ -1,0 +1,78 @@
+import { Link } from 'react-router';
+import { CalendarCheck, Instagram, Mail, MapPin, MessageCircle, Phone, Video } from 'lucide-react';
+import { doctor } from '../data/site';
+import { Breadcrumbs, CtaBand, EmergencyBanner, SectionHeading } from '../components/layout';
+
+export default function Contact() {
+  return (
+    <>
+      <section className="py-10 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Contact', path: '/contact' }]} />
+          <SectionHeading
+            eyebrow="Contact & Clinic"
+            title="Contact Dr. Nitin Naikwade"
+            intro="Neurosurgeon in Mumbai for in-person consultation by prior appointment, and video consultation across India daily 7–10 PM."
+          />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <a href={doctor.phoneHref} className="border border-line rounded-3xl p-7 hover:border-teal-brand transition-colors bg-white">
+              <Phone className="w-8 h-8 text-teal-brand" aria-hidden />
+              <h2 className="mt-4 text-xl font-semibold">Call</h2>
+              <p className="mt-2 font-semibold text-navy-900 text-lg">{doctor.phoneDisplay}</p>
+              <p className="text-muted">For appointments and enquiries</p>
+            </a>
+            <a
+              href={`${doctor.whatsapp}?text=${encodeURIComponent('Hello Dr. Nitin Naikwade, I would like to enquire about a consultation.')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="border border-line rounded-3xl p-7 hover:border-teal-brand transition-colors bg-white"
+            >
+              <MessageCircle className="w-8 h-8 text-teal-brand" aria-hidden />
+              <h2 className="mt-4 text-xl font-semibold">WhatsApp</h2>
+              <p className="mt-2 font-semibold text-navy-900 text-lg">{doctor.phoneDisplay}</p>
+              <p className="text-muted">Booking confirmation & report sharing</p>
+            </a>
+            <a href={`mailto:${doctor.email}`} className="border border-line rounded-3xl p-7 hover:border-teal-brand transition-colors bg-white">
+              <Mail className="w-8 h-8 text-teal-brand" aria-hidden />
+              <h2 className="mt-4 text-xl font-semibold">Email</h2>
+              <p className="mt-2 font-semibold text-navy-900 break-all">{doctor.email}</p>
+              <p className="text-muted">Reports and second-opinion enquiries</p>
+            </a>
+            <div className="border border-line rounded-3xl p-7 bg-white">
+              <MapPin className="w-8 h-8 text-teal-brand" aria-hidden />
+              <h2 className="mt-4 text-xl font-semibold">In-Person Consultation — Mumbai</h2>
+              <p className="mt-2 text-muted">
+                Mumbai, Maharashtra, by prior appointment. Clinic location details will be published here once the
+                hospital setup is finalised. Please call or WhatsApp to schedule.
+              </p>
+              <Link to="/book-appointment" className="mt-4 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4">
+                <CalendarCheck className="w-5 h-5" aria-hidden /> Book an appointment
+              </Link>
+            </div>
+            <div className="border border-line rounded-3xl p-7 bg-white">
+              <Video className="w-8 h-8 text-teal-brand" aria-hidden />
+              <h2 className="mt-4 text-xl font-semibold">Video Consultation — Pan-India</h2>
+              <p className="mt-2 text-muted">
+                Daily 7–10 PM IST, 30-minute slots, by prior appointment. Second opinions on scans and reports from
+                anywhere in India.
+              </p>
+              <Link to="/video-consultation" className="mt-4 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4">
+                How video consultation works
+              </Link>
+            </div>
+            <a href={doctor.instagram} target="_blank" rel="noreferrer" className="border border-line rounded-3xl p-7 hover:border-teal-brand transition-colors bg-white">
+              <Instagram className="w-8 h-8 text-teal-brand" aria-hidden />
+              <h2 className="mt-4 text-xl font-semibold">Instagram</h2>
+              <p className="mt-2 font-semibold text-navy-900 break-all">{doctor.instagramHandle}</p>
+              <p className="text-muted">Patient-education reels every week</p>
+            </a>
+          </div>
+          <div className="mt-10 max-w-4xl">
+            <EmergencyBanner />
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}

@@ -1,0 +1,177 @@
+export const SITE_URL = 'https://drnitinnaikwade.netlify.app';
+
+export const doctor = {
+  name: 'Dr. Nitin Naikwade',
+  title: 'Hybrid Neurosurgeon | Neuroendovascular Specialist',
+  qualifications: 'MBBS, MS, DNB, MCh (Neurosurgery)',
+  fellowship: 'Fellowship in Neuroendovascular Intervention (SNVI)',
+  training:
+    'MCh Neurosurgery, Lokmanya Tilak Municipal Medical College, Sion, Mumbai. Fellowship in Neuroendovascular Intervention (SNVI) under Dr Nitin Dange.',
+  city: 'Mumbai',
+  phoneDisplay: '+91 98230 12307',
+  phoneHref: 'tel:+919823012307',
+  whatsapp: 'https://wa.me/919823012307',
+  email: 'nitinnaikwade100@gmail.com',
+  instagram: 'https://instagram.com/dr.nitin_hybridneurosurgeon',
+  instagramHandle: '@dr.nitin_hybridneurosurgeon',
+  linkedin: 'https://www.linkedin.com/in/dr-nitin-naikwade-a6503798',
+  facebook: 'https://facebook.com/nitin.naikwade',
+  x: 'https://x.com/NaikwadeNitin',
+  photo: '/images/hero1.jpg',
+  photoAlt: 'Dr. Nitin Naikwade, hybrid neurosurgeon and neuroendovascular specialist in Mumbai',
+};
+
+export const EMERGENCY_TEXT =
+  'If you have sudden facial weakness, arm or leg weakness, difficulty speaking, sudden loss of vision, seizures, loss of consciousness or a sudden severe headache, seek immediate emergency medical attention. Call 112. Do not wait for an online consultation.';
+
+export const navLinks = [
+  { label: 'Home', path: '/' },
+  { label: 'About', path: '/about' },
+  { label: 'Conditions', path: '/conditions' },
+  { label: 'Video Consultation', path: '/video-consultation' },
+  { label: 'Videos', path: '/videos' },
+  { label: 'Patient Education', path: '/patient-education' },
+  { label: 'Contact', path: '/contact' },
+];
+
+export interface ConditionSummary {
+  slug: string;
+  path: string;
+  title: string;
+  short: string;
+}
+
+export const conditions: ConditionSummary[] = [
+  {
+    slug: 'stroke-treatment',
+    path: '/stroke-treatment',
+    title: 'Stroke Treatment',
+    short:
+      'Emergency treatment for brain stroke, including clot-busting medicine and mechanical thrombectomy to restore blood flow.',
+  },
+  {
+    slug: 'brain-aneurysm',
+    path: '/brain-aneurysm',
+    title: 'Brain Aneurysm',
+    short:
+      'Diagnosis and treatment of brain aneurysms with endovascular coiling or microsurgical clipping, chosen for your anatomy.',
+  },
+  {
+    slug: 'brain-haemorrhage',
+    path: '/brain-haemorrhage',
+    title: 'Brain Haemorrhage',
+    short:
+      'Care for bleeding inside the brain — finding the cause, controlling the bleed and planning surgery or endovascular treatment.',
+  },
+  {
+    slug: 'neuroendovascular-surgery',
+    path: '/neuroendovascular-surgery',
+    title: 'Neuroendovascular Surgery',
+    short:
+      'Minimally invasive treatment of brain blood vessels from inside, through a tiny catheter — angiography, coiling, stenting and embolization.',
+  },
+  {
+    slug: 'mechanical-thrombectomy',
+    path: '/mechanical-thrombectomy',
+    title: 'Mechanical Thrombectomy',
+    short:
+      'Catheter-based removal of a large brain clot causing stroke, restoring blood flow when medicines alone are not enough.',
+  },
+  {
+    slug: 'spine-disorders',
+    path: '/spine-disorders',
+    title: 'Spine Disorders',
+    short:
+      'Slip disc, sciatica, spinal stenosis and other spine conditions — conservative care first, minimally invasive surgery when needed.',
+  },
+];
+
+export const treatments = [
+  {
+    title: 'Mechanical Thrombectomy',
+    desc: 'Removing a large clot from a brain artery with a catheter device to restore blood flow in acute stroke.',
+    path: '/mechanical-thrombectomy',
+  },
+  {
+    title: 'Endovascular Aneurysm Treatment',
+    desc: 'Sealing a brain aneurysm from inside the blood vessel with coils or flow-diverting stents, without opening the skull.',
+    path: '/brain-aneurysm',
+  },
+  {
+    title: 'Cerebral Angiography',
+    desc: 'Detailed imaging of brain blood vessels to diagnose aneurysms, AVMs, narrowing and other vascular problems precisely.',
+    path: '/neuroendovascular-surgery',
+  },
+  {
+    title: 'Brain Vascular Interventions',
+    desc: 'Embolization of AVMs and tumours, brain angioplasty and stenting for narrowed arteries, and treatment of dural fistulas.',
+    path: '/neuroendovascular-surgery',
+  },
+  {
+    title: 'Microsurgical Neurosurgery',
+    desc: 'Open brain surgery under the microscope for tumours, haemorrhage, aneurysm clipping and complex conditions.',
+    path: '/conditions',
+  },
+  {
+    title: 'Advanced Spine Procedures',
+    desc: 'Minimally invasive and microsurgical spine surgery for slip disc, stenosis and instability, with faster recovery.',
+    path: '/spine-disorders',
+  },
+];
+
+export interface Reel {
+  code: string;
+  slug: string;
+  title: string;
+  topic: string;
+  description: string;
+  relatedPath: string;
+  relatedLabel: string;
+}
+
+export const reels: Reel[] = [
+  {
+    code: 'DgdJkE6BBJA',
+    slug: 'stenting-in-stroke',
+    title: 'Stenting in Stroke — How a Half-Inch Stent Stops a Stroke',
+    topic: 'Stroke & Brain Stenting',
+    description:
+      'When a brain artery narrows by 70–80%, blood flow to the brain falls and stroke risk rises sharply. In this video, Dr. Nitin Naikwade explains in simple Marathi how a tiny half-inch stent placed inside the artery keeps it open and helps prevent stroke.',
+    relatedPath: '/stroke-treatment',
+    relatedLabel: 'Stroke treatment in Mumbai',
+  },
+  {
+    code: 'DgfgUe6oIOK',
+    slug: 'brain-aneurysm-without-opening-skull',
+    title: 'Brain Aneurysm Closed Without Opening the Skull',
+    topic: 'Brain Aneurysm & Coiling',
+    description:
+      'Can a brain aneurysm — a balloon-like bulge in a brain artery — be closed without opening the skull? Yes. Dr. Nitin Naikwade explains endovascular coiling, where soft platinum coils are placed inside the aneurysm through a catheter, sealing it from within.',
+    relatedPath: '/brain-aneurysm',
+    relatedLabel: 'Brain aneurysm treatment',
+  },
+  {
+    code: 'DhQ27i7Ra6S',
+    slug: 'headache-brain-tumor-age-42',
+    title: 'Age 42: The Headache That Hid a Brain Tumor',
+    topic: 'Brain Tumour Awareness',
+    description:
+      'A 42-year-old with persistent headache assumed it was migraine — imaging revealed a brain tumour. Dr. Nitin Naikwade explains which headache warning signs should never be ignored and when a brain scan becomes essential.',
+    relatedPath: '/conditions',
+    relatedLabel: 'Brain & spine conditions treated',
+  },
+];
+
+export const expertiseAreas = [
+  'Brain and spine surgery',
+  'Neuroendovascular interventions',
+  'Stroke management & mechanical thrombectomy',
+  'Brain aneurysm diagnosis and treatment',
+  'Intracranial haemorrhage',
+  'Cerebrovascular disorders (AVM, fistula, stenosis)',
+  'Minimally invasive & endovascular neurosurgery',
+  'Complex spine disorders',
+];
+
+export const DISCLAIMER =
+  'The information on this website is for patient education only and is not a substitute for professional medical advice, diagnosis or treatment. Every patient is different; treatment decisions are made only after a detailed clinical evaluation. In a medical emergency, call 112 or go to the nearest hospital immediately.';
