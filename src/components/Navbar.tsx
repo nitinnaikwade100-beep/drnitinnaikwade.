@@ -31,6 +31,7 @@ export default function Navbar({ activeHeaderSection = null, onSelectHeaderSecti
     { name: 'About', href: '#about', type: 'scroll' },
     { name: 'Second Opinion', href: '#second-opinion', type: 'scroll' },
     { name: 'Services', href: '#services', type: 'scroll' },
+    { name: 'Reels', href: '#reels', type: 'scroll' },
     { name: 'Expertise', href: '#expertise', type: 'section', sectionId: 'expertise' as const },
     { name: 'Gallery', href: '#gallery', type: 'section', sectionId: 'gallery' as const },
     { name: 'Blogs', href: '#blogs', type: 'section', sectionId: 'blogs' as const },
@@ -79,7 +80,7 @@ export default function Navbar({ activeHeaderSection = null, onSelectHeaderSecti
             <a href="https://www.linkedin.com/in/dr-nitin-naikwade-a6503798" target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors" aria-label="LinkedIn">
               <Linkedin className="w-4 h-4" strokeWidth={1.5} />
             </a>
-            <a href="https://instagram.com/dr_nitin7" target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors" aria-label="Instagram">
+            <a href="https://instagram.com/dr.nitin_hybridneurosurgeon" target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors" aria-label="Instagram">
               <Instagram className="w-4 h-4" strokeWidth={1.5} />
             </a>
             <a href="https://facebook.com/nitin.naikwade" target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors" aria-label="Facebook">

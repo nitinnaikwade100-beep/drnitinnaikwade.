@@ -9,6 +9,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import SecondOpinion from './components/SecondOpinion';
 import Services from './components/Services';
+import Reels from './components/Reels';
 import Skills from './components/Skills';
 import Gallery from './components/Gallery';
 import Blogs from './components/Blogs';
@@ -45,7 +46,7 @@ export default function App() {
       } else if (hash === '#blogs') {
         setActiveHeaderSection('blogs');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#home' || hash === '' || hash === '#about' || hash === '#services' || hash === '#second-opinion' || hash === '#contact') {
+      } else if (hash === '#home' || hash === '' || hash === '#about' || hash === '#services' || hash === '#reels' || hash === '#second-opinion' || hash === '#contact') {
         setActiveHeaderSection(null);
       }
     };
@@ -133,6 +134,9 @@ export default function App() {
                 </SectionTransition>
                 <SectionTransition>
                   <Services />
+                </SectionTransition>
+                <SectionTransition>
+                  <Reels />
                 </SectionTransition>
                 {/* Notice: Expertise (Skills), Gallery, and Blogs are removed from the main scroll flow and accessible via their dedicated header links */}
                 <SectionTransition>

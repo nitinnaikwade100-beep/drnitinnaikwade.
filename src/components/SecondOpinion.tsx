@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { 
-  CheckCircle2, 
-  MapPin, 
-  Video, 
-  Phone, 
-  MessageSquare, 
-  Mail, 
-  Globe, 
-  ShieldCheck, 
-  Brain, 
-  Activity, 
-  FileText, 
+import {
+  CheckCircle2,
+  MapPin,
+  Video,
+  Phone,
+  MessageSquare,
+  Mail,
+  Globe,
+  ShieldCheck,
+  Brain,
+  Activity,
+  FileText,
   Send,
-  CalendarCheck
+  CalendarCheck,
+  ClipboardList,
+  ArrowRight
 } from 'lucide-react';
 
 export default function SecondOpinion() {
@@ -55,15 +57,23 @@ ${formData.name}`);
     window.location.href = `mailto:nitinnaikwade100@gmail.com?subject=${subject}&body=${body}`;
   };
 
+  const scrollToBooking = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const elem = document.querySelector('#contact');
+    if (elem) {
+      elem.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section id="second-opinion" className="py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-slate-50 via-sky-50/40 to-white relative overflow-hidden">
+    <section id="second-opinion" className="py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-slate-50 via-sky-50/40 to-white relative overflow-hidden scroll-mt-24">
       {/* Subtle Background Glows */}
       <div className="absolute top-10 right-10 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Badge & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -71,8 +81,8 @@ ${formData.name}`);
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-900 text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-4 border border-sky-200/80 shadow-sm"
           >
-            <ShieldCheck className="w-4 h-4 text-sky-700" />
-            EXPERT SECOND OPINION IN NEUROSURGERY
+            <Video className="w-4 h-4 text-sky-700" />
+            Video Consultation by Prior Appointment
           </motion.div>
 
           <motion.h2
@@ -82,7 +92,7 @@ ${formData.name}`);
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-2xl sm:text-4xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-3 sm:mb-4"
           >
-            A Second Opinion, <span className="text-sky-700 italic">Before You Decide.</span>
+            Video Consultation &amp; Second Opinion, <span className="text-sky-700 italic">From Anywhere in India.</span>
           </motion.h2>
 
           <motion.div
@@ -110,8 +120,165 @@ ${formData.name}`);
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-sky-100 shadow-sm"
           >
-            If surgery has been advised for a brain aneurysm, an AVM, a stroke‑related blockage, or a spine condition, it helps to be sure before you commit. A second opinion means a fresh, independent look at your scans and reports — the diagnosis, the options, and whether surgery is really the next step.
+            If surgery has been advised for a brain aneurysm, an AVM, a stroke‑related blockage, or a spine condition, you don&apos;t need to travel to be sure. Video consultations are by prior appointment only — book a slot in advance, share your scans on WhatsApp, and get a fresh, independent look at your diagnosis and options, from anywhere in India.
           </motion.p>
+
+          {/* Primary CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6 sm:mt-8"
+          >
+            <a
+              href="#contact"
+              onClick={scrollToBooking}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-600/25 hover:shadow-xl transition-all duration-300 min-h-[48px] w-full sm:w-auto active:scale-98"
+            >
+              <Video className="w-5 h-5" />
+              Book a Video Consultation
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="https://wa.me/919823012307?text=Hello%20Dr.%20Nitin%20Naikwade,%20I%20would%20like%20a%20video%20consultation%20%2F%20second%20opinion.%20I%20will%20share%20my%20scan%20reports%20here."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-sm sm:text-base border border-emerald-200 shadow-sm hover:shadow-md transition-all duration-300 min-h-[48px] w-full sm:w-auto active:scale-98"
+            >
+              <MessageSquare className="w-5 h-5 text-emerald-600" />
+              WhatsApp Your Scans
+            </a>
+          </motion.div>
+        </div>
+
+        {/* How It Works */}
+        <div className="mb-16 sm:mb-20">
+          <div className="text-center mb-10">
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 tracking-tight">
+              How Video Consultation Works
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base mt-2">
+              By prior appointment only — three simple steps, no travel, no waiting room.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {[
+              {
+                step: 'Step 1',
+                icon: CalendarCheck,
+                iconBg: 'bg-sky-50 text-sky-700',
+                title: 'Pick a Slot & Book on WhatsApp',
+                text: 'Video consultations are by prior appointment. Choose a date and time in advance in the booking form below — your slot is confirmed on WhatsApp.',
+              },
+              {
+                step: 'Step 2',
+                icon: FileText,
+                iconBg: 'bg-emerald-50 text-emerald-700',
+                title: 'Share Your Scans Before the Call',
+                text: 'Send your MRI/CT reports and previous medical records on WhatsApp, so Dr. Naikwade can review your case before you speak.',
+              },
+              {
+                step: 'Step 3',
+                icon: Video,
+                iconBg: 'bg-blue-50 text-blue-700',
+                title: 'Video Consultation & Clear Plan',
+                text: 'Talk face-to-face over video, understand your diagnosis and options, and leave with a clear next-step plan.',
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 * (index + 1) }}
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-100 hover:shadow-xl hover:border-sky-200 transition-all duration-300 flex flex-col relative overflow-hidden"
+              >
+                <span className="absolute top-5 right-6 text-4xl font-serif font-bold text-sky-100 select-none">
+                  {index + 1}
+                </span>
+                <div className={`w-12 h-12 rounded-xl ${item.iconBg} flex items-center justify-center mb-6 relative`}>
+                  <item.icon className="w-7 h-7" />
+                </div>
+                <span className="text-xs font-bold text-sky-700 uppercase tracking-wider mb-1">{item.step}</span>
+                <h4 className="text-xl font-bold text-slate-900 mb-3 font-serif">
+                  {item.title}
+                </h4>
+                <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                  {item.text}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Who It Is For + Keep Ready */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16 sm:mb-20 max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-sky-100"
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-11 h-11 rounded-xl bg-sky-700 text-white flex items-center justify-center shadow-md shadow-sky-700/20">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <h4 className="text-xl font-bold text-slate-900 font-serif">
+                Who Video Consultation Is For
+              </h4>
+            </div>
+            <ul className="space-y-3.5 text-slate-700 text-sm sm:text-base">
+              {[
+                'A second opinion before brain, aneurysm or spine surgery',
+                'Review of MRI / CT / angiogram scans and reports',
+                'Stroke recovery, carotid blockage and treatment planning',
+                'Families deciding between surgery, endovascular treatment, or watchful waiting',
+                'Patients outside Mumbai who want specialist guidance without travelling first',
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-800 relative overflow-hidden"
+          >
+            <div className="absolute -right-12 -top-12 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="flex items-center gap-3 mb-5 relative">
+              <div className="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-600/30">
+                <ClipboardList className="w-6 h-6" />
+              </div>
+              <h4 className="text-xl font-bold text-white font-serif">
+                Keep Ready Before Your Call
+              </h4>
+            </div>
+            <ul className="space-y-3.5 text-slate-200 text-sm sm:text-base relative">
+              {[
+                'MRI / CT scan reports (photos or PDF on WhatsApp are fine)',
+                'Discharge summary or previous doctor\'s notes, if any',
+                'List of current medicines',
+                'Your main questions — note them down so nothing is missed',
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs sm:text-sm text-slate-400 mt-5 relative">
+              In a medical emergency, please go to the nearest hospital immediately — video consultation is for planned opinions and follow-up guidance.
+            </p>
+          </motion.div>
         </div>
 
         {/* Why Get a Second Opinion Section */}
@@ -300,36 +467,39 @@ ${formData.name}`);
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white rounded-2xl p-6 border-2 border-sky-200/80 shadow-sm flex items-start gap-4">
+            <div className="bg-white rounded-2xl p-6 border-2 border-sky-300 shadow-md flex items-start gap-4 relative overflow-hidden">
+              <span className="absolute top-0 right-0 bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl">
+                Most Patients Choose This
+              </span>
               <div className="w-12 h-12 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center flex-shrink-0">
-                <MapPin className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-lg font-bold text-slate-900 font-serif mb-1">
-                  In-Person Appointments
-                </h4>
-                <p className="text-sky-700 font-semibold text-sm mb-1">
-                  Mumbai Clinics &amp; Hospitals
-                </p>
-                <p className="text-xs sm:text-sm text-slate-600">
-                  Comprehensive in-clinic clinical examination, neurological assessment, and face-to-face disc/scan review.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border-2 border-indigo-200/80 shadow-sm flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center flex-shrink-0">
                 <Video className="w-6 h-6" />
               </div>
               <div>
                 <h4 className="text-lg font-bold text-slate-900 font-serif mb-1">
                   Video Consultations
                 </h4>
-                <p className="text-indigo-700 font-semibold text-sm mb-1">
+                <p className="text-sky-700 font-semibold text-sm mb-1">
                   Pan-India &amp; International Patients
                 </p>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  Secure tele-consultation from the comfort of your home. Share your MRI/CT digital DICOM files directly for comprehensive review.
+                  By prior appointment only. Secure tele-consultation from the comfort of your home — book a slot in advance and share your MRI/CT reports on WhatsApp beforehand for a comprehensive review.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border-2 border-slate-200/80 shadow-sm flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div>
+                <h4 className="text-lg font-bold text-slate-900 font-serif mb-1">
+                  In-Person Appointments
+                </h4>
+                <p className="text-slate-600 font-semibold text-sm mb-1">
+                  Mumbai
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Comprehensive in-clinic clinical examination, neurological assessment, and face-to-face disc/scan review.
                 </p>
               </div>
             </div>
@@ -346,11 +516,11 @@ ${formData.name}`);
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold tracking-wider uppercase border border-sky-500/30">
                 <CalendarCheck className="w-3.5 h-3.5" />
-                GET IN TOUCH TO SCHEDULE
+                Prefer to Send Your Case First?
               </div>
 
               <h3 className="text-3xl sm:text-4xl font-serif font-bold text-white leading-tight">
-                Schedule Your Expert Second Opinion
+                Send Your Case for Review
               </h3>
 
               <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
@@ -423,7 +593,7 @@ ${formData.name}`);
                 Request Scan Review
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 mb-5">
-                Fill in your details below to instantly dispatch your second opinion inquiry to Dr. Naikwade.
+                Fill in your details below to send your second opinion inquiry to Dr. Naikwade. Consultations are by prior appointment.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4 text-left">
