@@ -43,7 +43,7 @@ export default function DoctorNitin() {
                   <Link to="/doctors/dr-ashvini-mahamuni" className="font-semibold text-teal-dark hover:underline underline-offset-4">
                     Dr. Ashvini Mahamuni (Naikwade)
                   </Link>
-                  , a neurosurgeon specialising in epilepsy, cerebrovascular, pediatric and microvascular neurosurgery —
+                  , a neurosurgeon specialising in cerebrovascular, epilepsy, pediatric and microvascular neurosurgery —
                   together covering the full spectrum of brain, spine and cerebrovascular care.
                 </p>
               </div>

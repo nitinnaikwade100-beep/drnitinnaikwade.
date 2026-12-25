@@ -86,7 +86,7 @@ export const routes: RouteDef[] = [
     path: '/doctors',
     title: 'Our Doctors | 360 Brain & Spine, Mumbai — Two Experts. One Team.',
     description:
-      'Meet the husband-wife neurosurgical team in Mumbai: Dr. Nitin Naikwade, hybrid neurosurgeon & neuroendovascular specialist, and Dr. Ashvini Mahamuni (Naikwade), epilepsy, cerebrovascular & pediatric neurosurgeon.',
+      'Meet the husband-wife neurosurgical team in Mumbai: Dr. Nitin Naikwade, hybrid neurosurgeon & neuroendovascular specialist, and Dr. Ashvini Mahamuni (Naikwade), cerebrovascular, epilepsy & pediatric neurosurgeon.',
     component: Doctors,
     priority: '0.9',
   },

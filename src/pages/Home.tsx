@@ -3,7 +3,8 @@ import { ArrowRight, CalendarCheck, GraduationCap, Instagram, MonitorSmartphone,
 import { doctor, treatments, reels, expertiseAreas } from '../data/site';
 import { articles } from '../data/articles';
 import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
-import { Reveal, VesselCanvas, HeroParallax, Marquee, PulseLine, SpinBadge, CountUp } from '../components/effects';
+import { Reveal, VesselCanvas, HeroParallax, Marquee, PulseLine, CountUp } from '../components/effects';
+import { HeroDoctorSlider } from '../components/hero';
 import { DoctorCards } from '../components/doctors';
 import { CentreCards, SpecialtyNavigator } from '../components/centres';
 
@@ -47,23 +48,7 @@ export default function Home() {
               A comprehensive neurosurgical &amp; neurovascular centre for stroke, brain tumour, spine, epilepsy and
               paediatric neurosurgery. <span className="font-semibold text-white">Two Experts. One Team.</span>
             </p>
-            <div className="hero-in mt-6 grid sm:grid-cols-2 gap-4" style={{ animationDelay: '360ms' }}>
-              <p>
-                <Link to="/doctors/dr-nitin-naikwade" className="font-serif font-semibold text-white text-xl hover:text-teal-300">
-                  Dr. Nitin Naikwade
-                </Link>
-                <span className="block text-teal-300 font-medium mt-1">Hybrid Neurosurgeon | Neuroendovascular Specialist</span>
-                <span className="block text-navy-100 mt-1">Endovascular · Stroke &amp; aneurysm · Brain tumour · Spine</span>
-              </p>
-              <p>
-                <Link to="/doctors/dr-ashvini-mahamuni" className="font-serif font-semibold text-white text-xl hover:text-teal-300">
-                  Dr. Ashvini Mahamuni (Naikwade)
-                </Link>
-                <span className="block text-teal-300 font-medium mt-1">Neurosurgeon</span>
-                <span className="block text-navy-100 mt-1">Epilepsy · Paediatric neurosurgery · Cerebrovascular · Microvascular</span>
-              </p>
-            </div>
-            <div className="hero-in mt-8 flex flex-col sm:flex-row gap-3" style={{ animationDelay: '480ms' }}>
+            <div className="hero-in mt-8 flex flex-col sm:flex-row gap-3" style={{ animationDelay: '360ms' }}>
               <Link
                 to="/book-appointment"
                 className="inline-flex items-center justify-center gap-2 bg-teal-brand hover:bg-teal-dark text-white font-semibold px-7 py-4 rounded-full min-h-[60px] text-lg whitespace-nowrap transition-colors"
@@ -81,13 +66,8 @@ export default function Home() {
               <Phone className="w-5 h-5 text-teal-300" aria-hidden /> {doctor.phoneDisplay}
             </a>
             <PulseLine className="mt-4 h-7 w-64 text-teal-300/80" />
-            <dl className="hero-in mt-4 grid grid-cols-3 max-w-md divide-x divide-white/10 border-y border-white/10 py-4" style={{ animationDelay: '600ms' }}>
+            <dl className="hero-in mt-4 grid grid-cols-2 max-w-sm divide-x divide-white/10 border-y border-white/10 py-4" style={{ animationDelay: '480ms' }}>
               <div className="pr-4">
-                <dt className="sr-only">Specialty centres</dt>
-                <dd className="font-serif text-3xl font-bold text-white"><CountUp end={6} /></dd>
-                <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Specialty Centres</dd>
-              </div>
-              <div className="px-4">
                 <dt className="sr-only">Neurosurgeons</dt>
                 <dd className="font-serif text-3xl font-bold text-white"><CountUp end={2} /></dd>
                 <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Neurosurgeons, One Team</dd>
@@ -99,37 +79,7 @@ export default function Home() {
               </div>
             </dl>
           </div>
-          <div className="parallax-2 relative grid grid-cols-2 gap-4 max-w-lg mx-auto lg:max-w-none w-full">
-            <img
-              src={doctor.photo}
-              alt={doctor.photoAlt}
-              width={900}
-              height={1100}
-              fetchPriority="high"
-              className="w-full aspect-[3/4] object-cover object-top rounded-3xl"
-            />
-            <img
-              src="/images/dr-ashvini.jpg"
-              alt="Dr. Ashvini Mahamuni (Naikwade), neurosurgeon specialising in epilepsy, cerebrovascular and pediatric neurosurgery in Mumbai"
-              width={900}
-              height={1100}
-              fetchPriority="high"
-              className="w-full aspect-[3/4] object-cover object-top rounded-3xl mt-8"
-            />
-            <div className="parallax-3 absolute -left-3 sm:-left-8 top-6 z-10">
-              <span className="floaty inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 text-sm font-semibold shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-teal-300 animate-pulse" aria-hidden /> Stroke &amp; Thrombectomy
-              </span>
-            </div>
-            <div className="parallax-3 absolute -right-2 sm:-right-5 bottom-16 z-10">
-              <span className="floaty-slow inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 text-sm font-semibold shadow-lg" style={{ animationDelay: '1.2s' }}>
-                <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" aria-hidden /> Epilepsy Surgery
-              </span>
-            </div>
-            <div className="parallax-3 absolute left-1/2 -translate-x-1/2 -bottom-8 z-10 hidden sm:block">
-              <SpinBadge className="w-28 h-28 rounded-full bg-navy-900/70 backdrop-blur-md border border-white/15 shadow-2xl" />
-            </div>
-          </div>
+          <HeroDoctorSlider />
         </div>
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-10">
           <EmergencyBanner />

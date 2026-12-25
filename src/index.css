@@ -104,6 +104,9 @@ body {
 .floaty { animation: floaty 5.5s ease-in-out infinite; }
 .floaty-slow { animation: floaty 7.5s ease-in-out infinite; }
 
+/* Hero doctor slider */
+.hero-slide-track { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+
 /* Rotating circular badge */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .spin-slow { animation: spin-slow 20s linear infinite; }
@@ -159,6 +162,7 @@ a[class~="bg-teal-brand"]:hover::after, button[class~="bg-teal-brand"]:hover::af
 
 @media (prefers-reduced-motion: reduce) {
   .hero-in, .floaty, .floaty-slow, .spin-slow, .marquee-track, .pulse-path, .page-in { animation: none !important; }
+  .hero-slide-track { transition: none; }
   .parallax-1, .parallax-2, .parallax-3 { transform: none !important; transition: none; }
   .fx-heading h2::after { transform: scaleX(1); transition: none; }
   .fx-img.fx-armed { clip-path: none; transform: none; }

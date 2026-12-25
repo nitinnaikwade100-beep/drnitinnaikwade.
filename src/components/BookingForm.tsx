@@ -101,7 +101,7 @@ export default function BookingForm({
               <span>
                 <span className="block font-semibold leading-snug">{d.name}</span>
                 <span className={`block text-sm ${selectedDoctor === d.id ? 'text-navy-100' : 'text-muted'}`}>
-                  {d.id === 'nitin' ? 'Hybrid Neurosurgeon' : 'Epilepsy · Pediatric · Cerebrovascular'}
+                  {d.id === 'nitin' ? 'Hybrid Neurosurgeon' : 'Cerebrovascular · Epilepsy · Pediatric'}
                 </span>
               </span>
             </button>

@@ -7,16 +7,16 @@ const ashvini = doctorById('ashvini');
 
 const expertise = [
   {
-    title: 'Epilepsy Surgery',
-    desc: 'Pre-surgical evaluation and surgery for drug-resistant epilepsy — resective surgery, lesionectomy, disconnection procedures and vagus nerve stimulation.',
-    path: '/epilepsy-surgery',
-    label: 'Epilepsy surgery explained',
-  },
-  {
     title: 'Cerebrovascular Neurosurgery',
     desc: 'Microsurgical treatment of brain aneurysms, arteriovenous malformations and intracranial haemorrhage, planned jointly with endovascular options.',
     path: '/brain-aneurysm',
     label: 'Brain aneurysm treatment',
+  },
+  {
+    title: 'Epilepsy Surgery',
+    desc: 'Pre-surgical evaluation and surgery for drug-resistant epilepsy — resective surgery, lesionectomy, disconnection procedures and vagus nerve stimulation.',
+    path: '/epilepsy-surgery',
+    label: 'Epilepsy surgery explained',
   },
   {
     title: 'Pediatric Neurosurgery',
@@ -68,9 +68,9 @@ export default function DoctorAshvini() {
           '@type': 'Physician',
           '@id': ashvini.schemaId,
           name: 'Dr. Ashvini Mahamuni (Naikwade)',
-          jobTitle: 'Neurosurgeon | Epilepsy, Cerebrovascular & Pediatric Neurosurgery',
+          jobTitle: 'Neurosurgeon | Cerebrovascular, Epilepsy & Pediatric Neurosurgery',
           description:
-            'Dr. Ashvini Mahamuni (Naikwade) is a neurosurgeon in Mumbai specialising in epilepsy surgery, cerebrovascular neurosurgery, pediatric neurosurgery and microvascular neurosurgery. MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai). Consultations by prior appointment, including video consultation across India.',
+            'Dr. Ashvini Mahamuni (Naikwade) is a neurosurgeon in Mumbai specialising in cerebrovascular neurosurgery, epilepsy surgery, pediatric neurosurgery and microvascular neurosurgery. MBBS, MS, DNB, MCh Neurosurgery (LTMMC Sion, Mumbai). Consultations by prior appointment, including video consultation across India.',
           image: `${SITE_URL}/images/dr-ashvini.jpg`,
           url: `${SITE_URL}/doctors/dr-ashvini-mahamuni`,
           telephone: '+919823012307',
@@ -82,9 +82,9 @@ export default function DoctorAshvini() {
           },
           medicalSpecialty: ['https://schema.org/Neurologic', 'https://schema.org/Surgical'],
           availableService: [
+            { '@type': 'MedicalTherapy', name: 'Cerebrovascular Neurosurgery' },
             { '@type': 'MedicalTherapy', name: 'Epilepsy Surgery' },
             { '@type': 'MedicalTherapy', name: 'Pediatric Neurosurgery' },
-            { '@type': 'MedicalTherapy', name: 'Cerebrovascular Neurosurgery' },
             { '@type': 'MedicalTherapy', name: 'Video Consultation' },
             { '@type': 'MedicalTherapy', name: 'Second Opinion' },
           ],
@@ -107,8 +107,8 @@ export default function DoctorAshvini() {
               <p className="mt-3 text-xl text-teal-dark font-medium">{ashvini.title}</p>
               <div className="prose-medical mt-6 text-ink">
                 <p>
-                  Dr. Ashvini Mahamuni (Naikwade) is a neurosurgeon based in Mumbai, specialising in epilepsy surgery,
-                  cerebrovascular neurosurgery, pediatric neurosurgery and microvascular neurosurgery. She trained at
+                  Dr. Ashvini Mahamuni (Naikwade) is a neurosurgeon based in Mumbai, specialising in cerebrovascular neurosurgery,
+                  epilepsy surgery, pediatric neurosurgery and microvascular neurosurgery. She trained at
                   some of Mumbai’s most respected institutions — Grant Government Medical College and JJ Hospital, and
                   MCh Neurosurgery at Lokmanya Tilak Municipal Medical College, Sion.
                 </p>
@@ -141,7 +141,7 @@ export default function DoctorAshvini() {
                   <div>
                     <p className="font-semibold text-navy-900">Clinical Focus</p>
                     <p className="text-muted mt-1">
-                      Epilepsy surgery, cerebrovascular neurosurgery (aneurysm, AVM, haemorrhage), pediatric
+                      Cerebrovascular neurosurgery (aneurysm, AVM, haemorrhage), epilepsy surgery, pediatric
                       neurosurgery and microvascular neurosurgery.
                     </p>
                   </div>
