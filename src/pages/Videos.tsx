@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { Instagram } from 'lucide-react';
 import { doctor, reels } from '../data/site';
 import { Breadcrumbs, CtaBand, ReelEmbed, SectionHeading } from '../components/layout';
+import { Reveal } from '../components/effects';
 
 export default function Videos() {
   return (
@@ -15,8 +16,9 @@ export default function Videos() {
             intro={`Short patient-education reels from ${doctor.instagramHandle} — stroke, brain aneurysm and brain tumour awareness in simple language.`}
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {reels.map((reel) => (
-              <article key={reel.code} className="bg-white border border-line rounded-3xl p-4">
+            {reels.map((reel, i) => (
+              <Reveal key={reel.code} delay={(i % 3) * 90} className="h-full">
+              <article className="h-full bg-white border border-line rounded-3xl p-4">
                 <ReelEmbed code={reel.code} title={reel.title} />
                 <h2 className="mt-4 text-lg font-semibold leading-snug">
                   <Link to={`/videos/${reel.slug}`} className="hover:text-teal-dark">{reel.title}</Link>
@@ -24,6 +26,7 @@ export default function Videos() {
                 <p className="mt-1 text-sm font-semibold tracking-wide uppercase text-teal-brand">{reel.topic}</p>
                 <p className="mt-2 text-muted text-[15px]">{reel.description}</p>
               </article>
+              </Reveal>
             ))}
           </div>
           <a

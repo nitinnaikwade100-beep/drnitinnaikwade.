@@ -68,7 +68,7 @@ export default function VideoPage() {
               <ul className="space-y-2">
                 {others.map((r) => (
                   <li key={r.slug}>
-                    <Link to={`/videos/${r.slug}`} className="inline-flex items-center gap-2 font-medium text-teal-dark hover:underline underline-offset-4 py-1">
+                    <Link to={`/videos/${r.slug}`} className="inline-flex items-center gap-2 font-medium text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[44px]">
                       <ArrowRight className="w-4 h-4" aria-hidden /> {r.title}
                     </Link>
                   </li>

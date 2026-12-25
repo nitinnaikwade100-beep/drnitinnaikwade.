@@ -26,7 +26,7 @@ export function CentreCards() {
             </span>
             <span className="flex flex-1 flex-col p-6">
               <h3 className="text-2xl font-semibold group-hover:text-teal-dark">
-                <Link to={centre.path}>{centre.title}</Link>
+                <Link to={centre.path} className="block py-1.5 -my-1.5">{centre.title}</Link>
               </h3>
               <p className="mt-3 text-muted">{centre.desc}</p>
               <p className="mt-3 text-sm font-semibold text-navy-900">
@@ -37,7 +37,7 @@ export function CentreCards() {
                   <Link
                     key={link.path + link.label}
                     to={link.path}
-                    className="inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline underline-offset-4 py-1"
+                    className="inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[44px]"
                   >
                     {link.label} <ArrowRight className="w-4 h-4" aria-hidden />
                   </Link>

@@ -211,7 +211,7 @@ export default function DoctorAshvini() {
               <div key={e.title} className="card-lift bg-white border border-line rounded-2xl p-6 hover:border-teal-brand">
                 <h3 className="text-xl font-semibold">{e.title}</h3>
                 <p className="mt-2 text-muted">{e.desc}</p>
-                <Link to={e.path} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline underline-offset-4 py-1">
+                <Link to={e.path} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[44px]">
                   {e.label} <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
               </div>

@@ -53,6 +53,7 @@ export interface DoctorProfile {
   title: string;
   qualifications: string;
   photo: string;
+  photoSmall: string;
   photoAlt: string;
   path: string;
   specialties: string[];
@@ -67,6 +68,7 @@ export const doctors: DoctorProfile[] = [
     title: 'Hybrid Neurosurgeon | Neuroendovascular Specialist',
     qualifications: 'MBBS, MS, DNB, MCh (Neurosurgery) · Fellowship in Neuroendovascular Intervention (SNVI)',
     photo: '/images/dr-nitin-scrubs.jpg',
+    photoSmall: '/images/dr-nitin-scrubs-640.jpg',
     photoAlt: 'Dr. Nitin Naikwade, hybrid neurosurgeon and neuroendovascular specialist in Mumbai',
     path: '/doctors/dr-nitin-naikwade',
     specialties: ['Stroke & thrombectomy', 'Brain aneurysm', 'Neuroendovascular surgery', 'Brain haemorrhage', 'Complex spine'],
@@ -79,6 +81,7 @@ export const doctors: DoctorProfile[] = [
     title: 'Neurosurgeon | Cerebrovascular, Epilepsy & Pediatric Neurosurgery',
     qualifications: 'MBBS, MS, DNB (General Surgery), MCh (Neurosurgery)',
     photo: '/images/dr-ashvini.jpg',
+    photoSmall: '/images/dr-ashvini-640.jpg',
     photoAlt: 'Dr. Ashvini Mahamuni (Naikwade), neurosurgeon specialising in cerebrovascular, epilepsy and pediatric neurosurgery in Mumbai',
     path: '/doctors/dr-ashvini-mahamuni',
     specialties: ['Cerebrovascular surgery', 'Epilepsy surgery', 'Pediatric neurosurgery', 'Microvascular neurosurgery'],

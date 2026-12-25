@@ -28,13 +28,15 @@ export function Reveal({
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          // Reveal when it enters, or if a fast fling already carried it
+          // above the viewport between frames — never leave content hidden.
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
             el.classList.add('reveal-visible');
             io.disconnect();
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
     );
     io.observe(el);
     return () => io.disconnect();

@@ -9,6 +9,8 @@ export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
       <Link to={doctor.path} className="block overflow-hidden bg-navy-950" aria-label={`View profile of ${doctor.name}`}>
         <img
           src={doctor.photo}
+          srcSet={`${doctor.photoSmall} 640w, ${doctor.photo} 1086w`}
+          sizes="(max-width: 767px) 92vw, 512px"
           alt={doctor.photoAlt}
           width={900}
           height={1125}
@@ -18,7 +20,7 @@ export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
       </Link>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 className="text-2xl font-semibold leading-snug">
-          <Link to={doctor.path} className="hover:text-teal-dark">{doctor.name}</Link>
+          <Link to={doctor.path} className="block py-1.5 -my-1.5 hover:text-teal-dark">{doctor.name}</Link>
         </h3>
         <p className="mt-1.5 text-teal-dark font-medium">{doctor.title}</p>
         <p className="mt-2 text-muted text-[15px]">{doctor.qualifications}</p>

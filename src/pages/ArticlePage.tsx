@@ -69,7 +69,7 @@ export default function ArticlePage() {
           <ul className="space-y-2">
             {article.related.map((r) => (
               <li key={r.path}>
-                <Link to={r.path} className="inline-flex items-center gap-2 font-medium text-teal-dark hover:underline underline-offset-4 py-1">
+                <Link to={r.path} className="inline-flex items-center gap-2 font-medium text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[44px]">
                   <ArrowRight className="w-4 h-4" aria-hidden /> {r.label}
                 </Link>
               </li>

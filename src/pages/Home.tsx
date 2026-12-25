@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { ArrowRight, CalendarCheck, GraduationCap, Instagram, MonitorSmartphone, Phone, Video } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ChevronDown, GraduationCap, Instagram, MonitorSmartphone, Phone, Video } from 'lucide-react';
 import { doctor, treatments, reels, expertiseAreas } from '../data/site';
 import { articles } from '../data/articles';
 import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
@@ -36,58 +36,72 @@ export default function Home() {
       <HeroParallax className="relative overflow-hidden bg-navy-950 text-white">
         <VesselCanvas className="absolute inset-0 w-full h-full opacity-70" />
         <div aria-hidden className="hero-glow absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-teal-500/15 blur-3xl pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="hero-in text-sm font-semibold tracking-[0.14em] uppercase text-teal-300 mb-4">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-9 pb-8 lg:pt-20 lg:pb-16 flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 lg:items-start">
+          <div className="order-1 lg:order-none">
+            <p className="hero-in text-[13px] sm:text-sm font-semibold tracking-[0.14em] uppercase text-teal-300 mb-3 sm:mb-4">
               360 Brain &amp; Spine · Mumbai · Video Consultation Across India
             </p>
-            <h1 className="hero-in text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-semibold text-white" style={{ animationDelay: '120ms' }}>
+            <h1 className="hero-in text-[2.05rem] sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-semibold text-white" style={{ animationDelay: '120ms' }}>
               Advanced Brain, Spine &amp; Neuroendovascular Care
             </h1>
-            <p className="hero-in mt-5 text-lg sm:text-xl text-navy-100 leading-relaxed" style={{ animationDelay: '240ms' }}>
+            <p className="hero-in mt-4 sm:mt-5 text-base sm:text-xl text-navy-100 leading-relaxed" style={{ animationDelay: '240ms' }}>
               A comprehensive neurosurgical &amp; neurovascular centre for stroke, brain tumour, spine, epilepsy and
               paediatric neurosurgery. <span className="font-semibold text-white">Two Experts. One Team.</span>
             </p>
-            <div className="hero-in mt-8 flex flex-col sm:flex-row gap-3" style={{ animationDelay: '360ms' }}>
+          </div>
+          {/* Doctor showcase: right after the intro on phones so the
+              auto-sliding portraits are visible without scrolling. */}
+          <div className="order-2 lg:order-none lg:row-span-2 lg:self-center">
+            <HeroDoctorSlider />
+          </div>
+          <div className="order-3 lg:order-none lg:mt-8">
+            <div className="hero-in flex flex-col sm:flex-row gap-3" style={{ animationDelay: '360ms' }}>
               <Link
                 to="/book-appointment"
-                className="inline-flex items-center justify-center gap-2 bg-teal-brand hover:bg-teal-dark text-white font-semibold px-7 py-4 rounded-full min-h-[60px] text-lg whitespace-nowrap transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-teal-brand hover:bg-teal-dark text-white font-semibold px-7 py-3.5 sm:py-4 rounded-full min-h-[56px] sm:min-h-[60px] text-base sm:text-lg whitespace-nowrap transition-colors"
               >
                 <CalendarCheck className="w-5 h-5" aria-hidden /> Book OPD Appointment
               </Link>
               <Link
                 to="/video-consultation"
-                className="inline-flex items-center justify-center gap-2 bg-white text-navy-900 hover:bg-navy-50 font-semibold px-7 py-4 rounded-full min-h-[60px] text-lg whitespace-nowrap transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-white text-navy-900 hover:bg-navy-50 font-semibold px-7 py-3.5 sm:py-4 rounded-full min-h-[56px] sm:min-h-[60px] text-base sm:text-lg whitespace-nowrap transition-colors"
               >
                 <Video className="w-5 h-5" aria-hidden /> Book Video Consultation
               </Link>
             </div>
-            <a href={doctor.phoneHref} className="mt-5 inline-flex items-center gap-2 text-navy-100 hover:text-white font-medium py-2">
+            <a href={doctor.phoneHref} className="mt-3 inline-flex items-center gap-2 text-navy-100 hover:text-white font-medium py-3 min-h-[48px]">
               <Phone className="w-5 h-5 text-teal-300" aria-hidden /> {doctor.phoneDisplay}
             </a>
-            <PulseLine className="mt-4 h-7 w-64 text-teal-300/80" />
-            <dl className="hero-in mt-4 grid grid-cols-2 max-w-sm divide-x divide-white/10 border-y border-white/10 py-4" style={{ animationDelay: '480ms' }}>
+            <PulseLine className="mt-2 h-7 w-64 text-teal-300/80 hidden sm:block" />
+            <dl className="hero-in mt-3 sm:mt-4 grid grid-cols-2 max-w-sm divide-x divide-white/10 border-y border-white/10 py-3.5 sm:py-4" style={{ animationDelay: '480ms' }}>
               <div className="pr-4">
                 <dt className="sr-only">Neurosurgeons</dt>
-                <dd className="font-serif text-3xl font-bold text-white"><CountUp end={2} /></dd>
+                <dd className="font-serif text-2xl sm:text-3xl font-bold text-white"><CountUp end={2} /></dd>
                 <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Neurosurgeons, One Team</dd>
               </div>
               <div className="pl-4">
                 <dt className="sr-only">Video consultation hours</dt>
-                <dd className="font-serif text-3xl font-bold text-white">7–10<span className="text-lg"> PM</span></dd>
+                <dd className="font-serif text-2xl sm:text-3xl font-bold text-white">7–10<span className="text-lg"> PM</span></dd>
                 <dd className="text-xs uppercase tracking-wider text-navy-100 mt-1">Daily Video Consults</dd>
               </div>
             </dl>
           </div>
-          <HeroDoctorSlider />
         </div>
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-10">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-6 lg:pb-10">
           <EmergencyBanner />
         </div>
+        <a
+          href="#specialties"
+          className="lg:hidden relative flex flex-col items-center gap-0.5 pb-6 pt-1 text-teal-300 text-xs font-semibold tracking-[0.18em] uppercase"
+          aria-label="Scroll down to specialties"
+        >
+          Scroll
+          <ChevronDown className="scroll-cue w-6 h-6" aria-hidden />
+        </a>
       </HeroParallax>
 
       {/* SPECIALTY TICKER */}
-      <div className="bg-navy-900 border-y border-white/10 text-navy-100 py-4 text-[15px] font-semibold tracking-wide">
+      <div id="specialties" className="bg-navy-900 border-y border-white/10 text-navy-100 py-4 text-[15px] font-semibold tracking-wide">
         <Marquee
           label="Specialties at 360 Brain and Spine"
           items={['Stroke & Thrombectomy', 'Brain Aneurysm', 'Brain Tumour', 'Epilepsy Surgery', 'Paediatric Neurosurgery', 'Cerebrovascular', 'Spine Disorders', 'Neuroendovascular', 'Second Opinion', 'Video Consultation Pan-India']}
@@ -110,7 +124,7 @@ export default function Home() {
                 <p className="text-muted mt-1">{doctor.training}</p>
               </div>
             </div>
-            <Link to="/doctors/dr-nitin-naikwade" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2">
+            <Link to="/doctors/dr-nitin-naikwade" className="mt-4 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-3 min-h-[48px]">
               About Dr. Nitin Naikwade <ArrowRight className="w-5 h-5" aria-hidden />
             </Link>
           </div>
@@ -217,6 +231,8 @@ export default function Home() {
           <Reveal variant="right">
           <img
             src="/images/dr-nitin-whitecoat.jpg"
+            srcSet="/images/dr-nitin-whitecoat-640.jpg 640w, /images/dr-nitin-whitecoat.jpg 1086w"
+            sizes="(max-width: 1023px) 92vw, 448px"
             alt="Dr. Nitin Naikwade during consultation"
             width={900}
             height={1000}
@@ -281,7 +297,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Link to="/patient-education" className="mt-5 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2">
+            <Link to="/patient-education" className="mt-3 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-3 min-h-[48px]">
               All articles <ArrowRight className="w-5 h-5" aria-hidden />
             </Link>
             <div className="mt-6">
@@ -314,7 +330,7 @@ export default function Home() {
           <div>
             <h3 className="text-xl font-semibold">Contact</h3>
             <p className="mt-2">
-              <a href={doctor.phoneHref} className="font-semibold text-navy-900 hover:text-teal-dark">{doctor.phoneDisplay}</a>
+              <a href={doctor.phoneHref} className="inline-flex items-center min-h-[44px] py-2 font-semibold text-navy-900 hover:text-teal-dark">{doctor.phoneDisplay}</a>
               <span className="block text-muted mt-1 break-all">{doctor.email}</span>
             </p>
           </div>

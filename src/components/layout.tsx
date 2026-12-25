@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { brand, doctor, doctors, navLinks, conditions, EMERGENCY_TEXT, DISCLAIMER, SITE_URL } from '../data/site';
+import { Reveal } from './effects';
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -50,7 +51,7 @@ export function Breadcrumbs({ items, dark = false }: { items: { label: string; p
               {i === items.length - 1 ? (
                 <span aria-current="page" className={`font-medium ${dark ? "text-white" : "text-navy-900"}`}>{item.label}</span>
               ) : (
-                <Link to={item.path} className="hover:text-teal-dark underline-offset-4 hover:underline">
+                <Link to={item.path} className="inline-flex items-center min-h-[40px] py-2 -my-2 hover:text-teal-dark underline-offset-4 hover:underline">
                   {item.label}
                 </Link>
               )}
@@ -86,6 +87,7 @@ export function SectionHeading({
   dark?: boolean;
 }) {
   return (
+    <Reveal>
     <div className="fx-heading max-w-3xl mb-10 sm:mb-12">
       {eyebrow && (
         <p className={`text-sm font-semibold tracking-[0.14em] uppercase mb-3 ${dark ? 'text-teal-300' : 'text-teal-brand'}`}>
@@ -97,6 +99,7 @@ export function SectionHeading({
       </h2>
       {intro && <p className={`mt-4 text-lg ${dark ? 'text-navy-100' : 'text-muted'}`}>{intro}</p>}
     </div>
+    </Reveal>
   );
 }
 
@@ -148,6 +151,7 @@ export function CtaBand({
 }) {
   return (
     <section className="bg-navy-900">
+      <Reveal>
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 text-center">
         <h2 className="text-3xl sm:text-4xl font-semibold text-white max-w-3xl mx-auto leading-tight">{title}</h2>
         <p className="mt-4 text-navy-100 text-lg max-w-2xl mx-auto">{text}</p>
@@ -166,6 +170,7 @@ export function CtaBand({
           </Link>
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }
@@ -323,11 +328,11 @@ export function Footer() {
           </p>
           <p className="mt-1 text-sm text-navy-100">{brand.descriptor}, Mumbai.</p>
           <p className="mt-4 text-[15px] leading-relaxed">
-            <Link to={doctors[0].path} className="font-semibold text-white hover:text-teal-300">{doctors[0].name}</Link>
+            <Link to={doctors[0].path} className="inline-block py-2 -my-2 font-semibold text-white hover:text-teal-300">{doctors[0].name}</Link>
             {' — '}{doctors[0].title}. {doctor.qualifications}. {doctor.fellowship}.
           </p>
           <p className="mt-3 text-[15px] leading-relaxed">
-            <Link to={doctors[1].path} className="font-semibold text-white hover:text-teal-300">{doctors[1].name}</Link>
+            <Link to={doctors[1].path} className="inline-block py-2 -my-2 font-semibold text-white hover:text-teal-300">{doctors[1].name}</Link>
             {' — '}{doctors[1].title}. {doctors[1].qualifications}.
           </p>
           <p className="mt-3 text-[15px] leading-relaxed">
@@ -354,36 +359,36 @@ export function Footer() {
         </div>
         <nav aria-label="Conditions">
           <p className="font-semibold text-white mb-4">Conditions & Treatments</p>
-          <ul className="space-y-2.5 text-[15px]">
+          <ul className="text-[15px]">
             {conditions.map((c) => (
               <li key={c.slug}>
-                <Link to={c.path} className="hover:text-teal-300">{c.title}</Link>
+                <Link to={c.path} className="flex items-center min-h-[44px] py-2 hover:text-teal-300">{c.title}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <nav aria-label="Quick links">
           <p className="font-semibold text-white mb-4">Quick Links</p>
-          <ul className="space-y-2.5 text-[15px]">
-            <li><Link to="/doctors" className="hover:text-teal-300">Our Doctors</Link></li>
-            <li><Link to="/doctors/dr-nitin-naikwade" className="hover:text-teal-300">Dr. Nitin Naikwade</Link></li>
-            <li><Link to="/doctors/dr-ashvini-mahamuni" className="hover:text-teal-300">Dr. Ashvini Mahamuni (Naikwade)</Link></li>
-            <li><Link to="/book-appointment" className="hover:text-teal-300">Book an Appointment</Link></li>
-            <li><Link to="/video-consultation" className="hover:text-teal-300">Online Video Consultation</Link></li>
-            <li><Link to="/videos" className="hover:text-teal-300">Latest Videos & Reels</Link></li>
-            <li><Link to="/patient-education" className="hover:text-teal-300">Patient Education</Link></li>
-            <li><Link to="/contact" className="hover:text-teal-300">Contact</Link></li>
+          <ul className="text-[15px]">
+            <li><Link to="/doctors" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Our Doctors</Link></li>
+            <li><Link to="/doctors/dr-nitin-naikwade" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Dr. Nitin Naikwade</Link></li>
+            <li><Link to="/doctors/dr-ashvini-mahamuni" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Dr. Ashvini Mahamuni (Naikwade)</Link></li>
+            <li><Link to="/book-appointment" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Book an Appointment</Link></li>
+            <li><Link to="/video-consultation" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Online Video Consultation</Link></li>
+            <li><Link to="/videos" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Latest Videos & Reels</Link></li>
+            <li><Link to="/patient-education" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Patient Education</Link></li>
+            <li><Link to="/contact" className="flex items-center min-h-[44px] py-2 hover:text-teal-300">Contact</Link></li>
           </ul>
         </nav>
         <div>
           <p className="font-semibold text-white mb-4">Contact</p>
           <ul className="space-y-3 text-[15px]">
             <li>
-              <a href={doctor.phoneHref} className="hover:text-teal-300 font-semibold text-white">{doctor.phoneDisplay}</a>
+              <a href={doctor.phoneHref} className="inline-flex items-center min-h-[44px] py-2 hover:text-teal-300 font-semibold text-white">{doctor.phoneDisplay}</a>
               <span className="block text-sm">Call or WhatsApp</span>
             </li>
             <li>
-              <a href={`mailto:${doctor.email}`} className="hover:text-teal-300 break-all">{doctor.email}</a>
+              <a href={`mailto:${doctor.email}`} className="inline-flex items-center min-h-[44px] py-2 hover:text-teal-300 break-all">{doctor.email}</a>
             </li>
             <li>Mumbai, Maharashtra, India</li>
             <li>Video consultation: daily 7–10 PM IST, by prior appointment</li>

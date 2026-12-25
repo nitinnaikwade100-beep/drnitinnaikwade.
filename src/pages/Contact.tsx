@@ -45,7 +45,7 @@ export default function Contact() {
                 Mumbai, Maharashtra, by prior appointment. Clinic location details will be published here once the
                 hospital setup is finalised. Please call or WhatsApp to schedule.
               </p>
-              <Link to="/book-appointment" className="mt-4 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4">
+              <Link to="/book-appointment" className="mt-2 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[48px]">
                 <CalendarCheck className="w-5 h-5" aria-hidden /> Book an appointment
               </Link>
             </div>
@@ -56,7 +56,7 @@ export default function Contact() {
                 Daily 7–10 PM IST, 30-minute slots, by prior appointment. Second opinions on scans and reports from
                 anywhere in India.
               </p>
-              <Link to="/video-consultation" className="mt-4 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4">
+              <Link to="/video-consultation" className="mt-2 inline-flex items-center gap-2 font-semibold text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[48px]">
                 How video consultation works
               </Link>
             </div>

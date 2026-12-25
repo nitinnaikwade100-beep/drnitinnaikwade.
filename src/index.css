@@ -23,6 +23,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Prevent sideways scroll from reveal/parallax transforms (clip keeps
+   position: sticky working, unlike overflow-x: hidden on ancestors). */
+html, body {
+  overflow-x: clip;
+}
+
+/* In-page anchors land below the sticky header */
+section[id], div[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: 17px;
@@ -124,10 +135,25 @@ body {
 @keyframes pulse-flow { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
 
 /* Reveal variants */
-.reveal-hidden.reveal-left { transform: translateX(-40px); }
-.reveal-hidden.reveal-right { transform: translateX(40px); }
+.reveal-hidden.reveal-left { transform: translateX(-28px); }
+.reveal-hidden.reveal-right { transform: translateX(28px); }
 .reveal-hidden.reveal-zoom { transform: scale(0.94) translateY(14px); }
 .reveal-hidden.reveal-visible { opacity: 1; transform: none; }
+
+/* On phones every reveal rises from below — side slides feel cramped and
+   can push content past the viewport edge. */
+@media (max-width: 767px) {
+  .reveal-hidden.reveal-left,
+  .reveal-hidden.reveal-right { transform: translateY(26px); }
+  .reveal { transition-duration: 0.6s, 0.6s; }
+}
+
+/* Scroll-down cue under the mobile hero */
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+.scroll-cue { animation: scroll-cue 1.9s ease-in-out infinite; }
 
 /* Heading underline sweep + image clip reveal (armed client-side only) */
 .fx-heading h2 { position: relative; display: inline-block; }
@@ -161,7 +187,7 @@ a[class~="bg-teal-brand"]:hover::after, button[class~="bg-teal-brand"]:hover::af
 .page-in { animation: page-in 0.45s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-in, .floaty, .floaty-slow, .spin-slow, .marquee-track, .pulse-path, .page-in { animation: none !important; }
+  .hero-in, .floaty, .floaty-slow, .spin-slow, .marquee-track, .pulse-path, .page-in, .scroll-cue { animation: none !important; }
   .hero-slide-track { transition: none; }
   .parallax-1, .parallax-2, .parallax-3 { transform: none !important; transition: none; }
   .fx-heading h2::after { transform: scaleX(1); transition: none; }

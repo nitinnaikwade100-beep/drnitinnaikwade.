@@ -19,13 +19,13 @@ function ScrollAndMeta() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
             entry.target.classList.add('fx-in');
             io.unobserve(entry.target);
           }
         }
       },
-      { threshold: 0.18, rootMargin: '0px 0px -30px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' },
     );
     // Wait a tick so lazy route content is mounted before arming.
     const timer = window.setTimeout(() => {

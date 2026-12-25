@@ -193,6 +193,8 @@ export default function BookingForm({
             id="booking-name"
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full name"
@@ -205,7 +207,9 @@ export default function BookingForm({
           <input
             id="booking-phone"
             type="tel"
+            inputMode="tel"
             autoComplete="tel"
+            enterKeyHint="done"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Mobile number"
