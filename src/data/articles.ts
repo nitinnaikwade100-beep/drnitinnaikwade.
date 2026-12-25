@@ -155,7 +155,7 @@ export const articles: Article[] = [
     title: 'What is a Hybrid Neurosurgeon? The Future of Brain Surgery',
     description:
       'A hybrid neurosurgeon is dual-trained in open microsurgery and endovascular intervention. Learn why that combination leads to unbiased, safer treatment decisions.',
-    image: '/images/about.jpg',
+    image: '/images/dr-nitin-whitecoat.jpg',
     imageAlt: 'Dr. Nitin Naikwade, hybrid neurosurgeon in Mumbai',
     readingTime: '3 min read',
     sections: [

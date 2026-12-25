@@ -200,7 +200,7 @@ export default function Home() {
             </Link>
           </div>
           <img
-            src="/images/about.jpg"
+            src="/images/dr-nitin-whitecoat.jpg"
             alt="Dr. Nitin Naikwade during consultation"
             width={900}
             height={1000}

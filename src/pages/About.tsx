@@ -72,7 +72,7 @@ export default function About() {
             </div>
             <div>
               <img
-                src={doctor.photo}
+                src="/images/dr-nitin-whitecoat.jpg"
                 alt={doctor.photoAlt}
                 width={900}
                 height={1100}

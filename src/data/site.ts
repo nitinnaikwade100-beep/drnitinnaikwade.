@@ -17,7 +17,7 @@ export const doctor = {
   linkedin: 'https://www.linkedin.com/in/dr-nitin-naikwade-a6503798',
   facebook: 'https://facebook.com/nitin.naikwade',
   x: 'https://x.com/NaikwadeNitin',
-  photo: '/images/hero1.jpg',
+  photo: '/images/dr-nitin-scrubs.jpg',
   photoAlt: 'Dr. Nitin Naikwade, hybrid neurosurgeon and neuroendovascular specialist in Mumbai',
 };
 

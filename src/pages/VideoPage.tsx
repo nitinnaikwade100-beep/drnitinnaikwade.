@@ -18,7 +18,7 @@ export default function VideoPage() {
           '@type': 'VideoObject',
           name: reel.title,
           description: reel.description,
-          thumbnailUrl: `${SITE_URL}/images/hero1.jpg`,
+          thumbnailUrl: `${SITE_URL}/images/dr-nitin-scrubs.jpg`,
           embedUrl: `https://www.instagram.com/reel/${reel.code}/embed`,
           url: `${SITE_URL}/videos/${reel.slug}`,
           author: { '@id': `${SITE_URL}/#physician` },
