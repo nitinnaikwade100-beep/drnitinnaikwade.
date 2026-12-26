@@ -99,7 +99,7 @@ export const doctors: DoctorProfile[] = [
     name: 'Dr. Ashvini Mahamuni (Naikwade)',
     shortName: 'Dr. Ashvini Mahamuni',
     title: 'Neurosurgeon | Cerebrovascular, Epilepsy & Pediatric Neurosurgery',
-    qualifications: 'MBBS, MS, DNB (General Surgery), MCh (Neurosurgery)',
+    qualifications: 'MBBS, MS, DNB (General Surgery), MCh (Neurosurgery) · MMC Reg. No. 2017020217',
     photo: '/images/dr-ashvini.jpg',
     photoSmall: '/images/dr-ashvini-640.jpg',
     photoAlt: 'Dr. Ashvini Mahamuni (Naikwade), neurosurgeon specialising in cerebrovascular, epilepsy and pediatric neurosurgery in Mumbai',

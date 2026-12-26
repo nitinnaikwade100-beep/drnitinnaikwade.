@@ -210,6 +210,7 @@ export default function DoctorAshvini() {
                   </li>
                 ))}
               </ol>
+              <p className="mt-4 text-muted">MMC Reg. No. 2017020217</p>
             </div>
           </div>
           <div className="mt-12 max-w-4xl">
