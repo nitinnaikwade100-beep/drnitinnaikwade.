@@ -23,6 +23,15 @@ const VideoPage = lazy(() => import('./pages/VideoPage'));
 const BookAppointment = lazy(() => import('./pages/BookAppointment'));
 const VideoConsultation = lazy(() => import('./pages/VideoConsultation'));
 const Contact = lazy(() => import('./pages/Contact'));
+const PrivacyPolicy = lazy(() =>
+  import('./pages/Legal').then((m) => ({ default: m.PrivacyPolicy })),
+);
+const TermsAndConditions = lazy(() =>
+  import('./pages/Legal').then((m) => ({ default: m.TermsAndConditions })),
+);
+const RefundCancellationPolicy = lazy(() =>
+  import('./pages/Legal').then((m) => ({ default: m.RefundCancellationPolicy })),
+);
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const conditionMeta: Record<string, { title: string; description: string }> = {
@@ -174,6 +183,30 @@ export const routes: RouteDef[] = [
       'Contact 360 Brain & Spine, Mumbai: call or WhatsApp +91 98230 12307, email nitinnaikwade100@gmail.com. In-person Mumbai by prior appointment; video consultation pan-India daily 7–10 PM.',
     component: Contact,
     priority: '0.8',
+  },
+  {
+    path: '/privacy-policy',
+    title: 'Privacy Policy | 360 Brain & Spine, Mumbai',
+    description:
+      'How 360 Brain & Spine handles your personal and medical information: booking details, reports shared on WhatsApp, Razorpay payments, Google Analytics cookies, and your rights under India’s DPDP Act, 2023.',
+    component: PrivacyPolicy,
+    priority: '0.3',
+  },
+  {
+    path: '/terms-and-conditions',
+    title: 'Terms & Conditions | 360 Brain & Spine, Mumbai',
+    description:
+      'Terms for booking in-person and video consultations at 360 Brain & Spine, Mumbai: prior appointments daily 7–10 PM, telemedicine consent and limits, consultation fees, and emergency guidance — call 112.',
+    component: TermsAndConditions,
+    priority: '0.3',
+  },
+  {
+    path: '/refund-cancellation-policy',
+    title: 'Refund & Cancellation Policy | 360 Brain & Spine, Mumbai',
+    description:
+      'Rescheduling, cancellation and refund policy for 360 Brain & Spine consultations: one free reschedule up to 4 hours before your slot, full refund if the doctor cancels, refunds via Razorpay in 5–7 business days.',
+    component: RefundCancellationPolicy,
+    priority: '0.3',
   },
 ];
 

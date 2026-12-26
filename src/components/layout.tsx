@@ -399,6 +399,11 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 text-sm space-y-2">
           <p>{DISCLAIMER}</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-6">
+            <Link to="/privacy-policy" className="inline-flex items-center min-h-[44px] py-2 hover:text-teal-300">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="inline-flex items-center min-h-[44px] py-2 hover:text-teal-300">Terms &amp; Conditions</Link>
+            <Link to="/refund-cancellation-policy" className="inline-flex items-center min-h-[44px] py-2 hover:text-teal-300">Refund &amp; Cancellation Policy</Link>
+          </nav>
           <p>© {new Date().getFullYear()} 360 Brain &amp; Spine — Dr. Nitin Naikwade &amp; Dr. Ashvini Mahamuni (Naikwade). All rights reserved.</p>
         </div>
       </div>

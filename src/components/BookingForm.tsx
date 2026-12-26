@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import {
   CalendarDays,
   CheckCircle2,
@@ -590,9 +590,13 @@ export default function BookingForm({
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[15px] text-amber-950">
         <p className="font-semibold">Cancellation & rescheduling</p>
         <p className="mt-1">
-          Draft wording for doctor approval: You may request one free reschedule before your appointment by messaging
-          us on WhatsApp. If the doctor has to cancel, you may choose a new slot or a full refund of the consultation
-          fee paid online. Refunds, when approved, are returned to the original payment method through Razorpay.
+          You may request one free reschedule up to 4 hours before your appointment by messaging us on WhatsApp. If
+          the doctor has to cancel, you may choose a new slot or a full refund of the consultation fee paid online.
+          Refunds are returned to the original payment method through Razorpay within 5–7 business days.{' '}
+          <Link to="/refund-cancellation-policy" className="font-semibold underline underline-offset-4">
+            Read the full Refund &amp; Cancellation Policy
+          </Link>
+          .
         </p>
       </div>
     </form>
