@@ -13,6 +13,7 @@ export const doctor = {
   name: 'Dr. Nitin Naikwade',
   title: 'Hybrid Neurosurgeon | Neuroendovascular Specialist',
   qualifications: 'MBBS, MS, DNB, MCh (Neurosurgery)',
+  registration: 'MMC Reg. No. 2017040939',
   fellowship: 'Fellowship in Neuroendovascular Intervention (SNVI)',
   training:
     'MCh Neurosurgery, Lokmanya Tilak Municipal Medical College, Sion, Mumbai. Fellowship in Neuroendovascular Intervention (SNVI) under Dr Nitin Dange.',

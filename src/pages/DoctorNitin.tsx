@@ -54,7 +54,7 @@ export default function DoctorNitin() {
                     <p className="font-semibold text-navy-900">Qualifications & Training</p>
                     <p className="text-muted mt-1">
                       {doctor.qualifications}. MCh Neurosurgery from Lokmanya Tilak Municipal Medical College, Sion,
-                      Mumbai. {doctor.fellowship} under Dr Nitin Dange.
+                      Mumbai. {doctor.fellowship} under Dr Nitin Dange. {doctor.registration}.
                     </p>
                   </div>
                 </div>

@@ -329,7 +329,7 @@ export function Footer() {
           <p className="mt-1 text-sm text-navy-100">{brand.descriptor}, Mumbai.</p>
           <p className="mt-4 text-[15px] leading-relaxed">
             <Link to={doctors[0].path} className="inline-block py-2 -my-2 font-semibold text-white hover:text-teal-300">{doctors[0].name}</Link>
-            {' — '}{doctors[0].title}. {doctor.qualifications}. {doctor.fellowship}.
+            {' — '}{doctors[0].title}. {doctor.qualifications}. {doctor.fellowship}. {doctor.registration}.
           </p>
           <p className="mt-3 text-[15px] leading-relaxed">
             <Link to={doctors[1].path} className="inline-block py-2 -my-2 font-semibold text-white hover:text-teal-300">{doctors[1].name}</Link>
