@@ -174,7 +174,7 @@ export default function DoctorAshvini() {
                   <div>
                     <p className="font-semibold text-navy-900">Consultations</p>
                     <p className="text-muted mt-1">
-                      In-person OPD at {clinic.addressOneLine}. OPD timing: {ashvini.opd}. {clinic.sundayNote}. Video
+                      In-person OPD in Mumbai. OPD timing: {ashvini.opd}. {clinic.sundayNote}. Video
                       consultation across India by prior appointment. Share scans and reports on WhatsApp before your
                       consultation.
                     </p>

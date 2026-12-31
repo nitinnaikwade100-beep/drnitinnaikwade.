@@ -74,7 +74,7 @@ export default function DoctorNitin() {
                   <div>
                     <p className="font-semibold text-navy-900">Consultations</p>
                     <p className="text-muted mt-1">
-                      In-person OPD at {clinic.addressOneLine}. OPD timing: {doctorById('nitin').opd}.{' '}
+                      In-person OPD in Mumbai. OPD timing: {doctorById('nitin').opd}.{' '}
                       {clinic.sundayNote}. Video consultation across India, daily 7–10 PM IST, by prior appointment.
                     </p>
                     <p className="mt-3 font-semibold text-navy-900">

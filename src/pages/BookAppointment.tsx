@@ -14,7 +14,7 @@ export default function BookAppointment() {
             <SectionHeading
               eyebrow="360 Brain & Spine · Book an Appointment"
               title="Book an OPD or Video Consultation"
-              intro="Choose in-person OPD at Life Care Hospital, Sion, or video consultation from anywhere in India. All appointments are by prior appointment."
+              intro="Choose in-person OPD in Mumbai, or video consultation from anywhere in India. All appointments are by prior appointment."
             />
             <ol className="space-y-5 mb-8">
               {[
@@ -32,14 +32,10 @@ export default function BookAppointment() {
               ))}
             </ol>
             <div className="border border-line rounded-2xl p-5 bg-white mb-8">
-              <p className="font-semibold text-navy-900">In-Person OPD — {clinic.hospital}, Sion</p>
-              <address className="mt-1 text-muted not-italic">{clinic.addressOneLine}</address>
+              <p className="font-semibold text-navy-900">In-Person OPD Timings — Mumbai</p>
               <p className="mt-2 text-muted">Dr. Ashvini Mahamuni: {doctors[1].opd}</p>
               <p className="text-muted">Dr. Nitin Naikwade: {doctors[0].opd}</p>
               <p className="text-muted">{clinic.sundayNote}. {clinic.videoNote}.</p>
-              <a href={clinic.mapsLink} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center font-semibold text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[48px]">
-                Get directions on Google Maps
-              </a>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
               <a href={doctor.phoneHref} className="inline-flex items-center justify-center gap-2 border border-navy-900 text-navy-900 font-semibold px-6 py-3.5 rounded-full min-h-[56px] hover:bg-navy-50">

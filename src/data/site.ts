@@ -46,7 +46,7 @@ export const navLinks = [
 ];
 
 export type DoctorId = 'nitin' | 'ashvini';
-/** Hospital / OPD details (owner-given 31 Dec 2026). Single source of truth. */
+/** Hospital / OPD details (owner-given 31 Dec 2026). Address is temporary — footer only, do not repeat elsewhere. */
 export const clinic = {
   hospital: 'Life Care Hospital',
   addressLines: [
@@ -55,8 +55,6 @@ export const clinic = {
     'Sion Bandra Link Road, Dharavi,',
     'Mumbai – 400017',
   ],
-  addressOneLine:
-    'Life Care Hospital, B 102/9, Priyadarshini Co-Operative Housing Society, Sion Bandra Link Road, Dharavi, Mumbai – 400017',
   mapsLink: 'https://share.google/V4HexLWz0x8guFAGU',
   sundayNote: 'Sunday: by appointment only',
   videoNote: 'Video consultation: daily 7:00 PM – 10:00 PM, by prior appointment',
