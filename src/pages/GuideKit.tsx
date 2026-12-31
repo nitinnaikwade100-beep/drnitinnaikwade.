@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Search, FileText } from 'lucide-react';
-import { PageHero } from '../components/ui';
+import { Breadcrumbs, CtaBand, SectionHeading } from '../components/layout';
 
 // Guide Kit guides — to add a future PDF, add ONE entry to this list:
 // { title, subtitle (Marathi), keywords, pdf: '/file-in-public.pdf', image: '/image-in-public.png' }
@@ -23,42 +23,37 @@ export default function GuideKit() {
   );
   return (
     <>
-      <PageHero
-        title="Guide Kit"
-        highlight="Free patient guides"
-        intro="मोफत पेशंट गाइड्स सोप्या मराठीत — Free patient guide kits in simple Marathi. Search, open and share."
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Guide Kit' }]}
-      />
-      <section className="py-12 sm:py-16 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative max-w-xl mx-auto mb-10">
-            <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+      <section className="py-10 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Guide Kit', path: '/guide-kit' }]} />
+          <SectionHeading
+            eyebrow="360 Brain & Spine · Guide Kit"
+            title="Guide Kit — Free Patient Guides"
+            intro="मोफत पेशंट गाइड्स सोप्या मराठीत — Free patient guide kits in simple Marathi. Search, open and share."
+          />
+          <div className="relative max-w-xl mx-auto mt-8 mb-10">
+            <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search guides… / गाइड शोधा (e.g. pituitary)"
               aria-label="Search guides"
-              className="w-full pl-12 pr-4 py-3.5 rounded-full border border-slate-200 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-600 text-slate-800"
+              className="w-full pl-12 pr-4 py-3.5 rounded-full border border-line bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
             />
           </div>
           {shown.length === 0 ? (
-            <p className="text-center text-slate-600">No guide found. / गाइड सापडली नाही. Try another word.</p>
+            <p className="text-center text-muted">No guide found. / गाइड सापडली नाही. Try another word.</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {shown.map((g) => (
-                <article key={g.pdf} className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
-                  <img src={g.image} alt={g.title} className="w-full aspect-[4/3] object-cover object-top" loading="lazy" />
-                  <div className="p-6 flex flex-col flex-1">
-                    <h2 className="text-xl font-bold text-navy">{g.title}</h2>
-                    <p className="text-slate-600 mt-2 flex-1">{g.subtitle}</p>
-                    <a
-                      href={g.pdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-semibold px-5 py-3 rounded-full"
-                    >
-                      <FileText className="w-5 h-5" /> Open PDF / PDF उघडा
+                <article key={g.pdf} className="h-full bg-white border border-line rounded-3xl overflow-hidden flex flex-col">
+                  <img src={g.image} alt={g.title} width={800} height={600} loading="lazy" className="w-full aspect-[4/3] object-cover object-top" />
+                  <div className="p-6 flex flex-col grow">
+                    <h2 className="text-xl font-semibold leading-snug">{g.title}</h2>
+                    <p className="mt-3 text-muted text-[15px] grow">{g.subtitle}</p>
+                    <a href={g.pdf} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-semibold px-5 py-3 rounded-full min-h-[44px]">
+                      <FileText className="w-5 h-5" aria-hidden /> Open PDF / PDF उघडा
                     </a>
                   </div>
                 </article>
@@ -67,6 +62,7 @@ export default function GuideKit() {
           )}
         </div>
       </section>
+      <CtaBand />
     </>
   );
 }
