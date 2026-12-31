@@ -41,7 +41,7 @@ export const navLinks = [
   { label: 'Conditions', path: '/conditions' },
   { label: 'Video Consultation', path: '/video-consultation' },
   { label: 'Videos', path: '/videos' },
-  { label: 'Patient Education', path: '/patient-education' },
+  { label: 'Patient Education', path: '/patient-education' },  { label: 'Guide Kit', path: '/guide-kit' },
   { label: 'Contact', path: '/contact' },
 ];
 

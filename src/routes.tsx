@@ -17,6 +17,7 @@ const DoctorAshvini = lazy(() => import('./pages/DoctorAshvini'));
 const Conditions = lazy(() => import('./pages/Conditions'));
 const ConditionPage = lazy(() => import('./pages/ConditionPage'));
 const PatientEducation = lazy(() => import('./pages/PatientEducation'));
+
 const ArticlePage = lazy(() => import('./pages/ArticlePage'));
 const Videos = lazy(() => import('./pages/Videos'));
 const VideoPage = lazy(() => import('./pages/VideoPage'));
@@ -222,3 +223,11 @@ export function metaForPath(pathname: string): RouteDef {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   return routes.find((r) => r.path === normalized) ?? notFoundRoute;
 }
+const GuideKit = lazy(() => import('./pages/GuideKit'));
+routes.splice(routes.findIndex((r) => r.path === '/contact'), 0, {
+  path: '/guide-kit',
+  title: 'Guide Kit — Free Patient Guides in Marathi | 360 Brain & Spine',
+  description: 'Free patient guide kits in simple Marathi from 360 Brain & Spine, Mumbai. Search and open PDF guides, starting with the Pituitary Guide Kit.',
+  component: GuideKit,
+  priority: '0.8',
+});
