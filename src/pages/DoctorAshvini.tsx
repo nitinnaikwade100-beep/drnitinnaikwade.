@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, BookOpen, GraduationCap, Languages, Stethoscope, Video } from 'lucide-react';
-import { doctorById, DISCLAIMER, formatFee, SITE_URL } from '../data/site';
+import { clinic, doctorById, DISCLAIMER, formatFee, SITE_URL } from '../data/site';
 import { Breadcrumbs, CtaBand, EmergencyBanner, JsonLd, SectionHeading } from '../components/layout';
 
 const ashvini = doctorById('ashvini');
@@ -174,8 +174,9 @@ export default function DoctorAshvini() {
                   <div>
                     <p className="font-semibold text-navy-900">Consultations</p>
                     <p className="text-muted mt-1">
-                      In-person in Mumbai and video consultation across India, by prior appointment. Share scans and
-                      reports on WhatsApp before your consultation.
+                      In-person OPD at {clinic.addressOneLine}. OPD timing: {ashvini.opd}. {clinic.sundayNote}. Video
+                      consultation across India by prior appointment. Share scans and reports on WhatsApp before your
+                      consultation.
                     </p>
                     <p className="mt-3 font-semibold text-navy-900">
                       Video {formatFee(ashvini.fees.video)} · In-person {formatFee(ashvini.fees['in-person'])}

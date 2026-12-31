@@ -46,6 +46,27 @@ export const navLinks = [
 ];
 
 export type DoctorId = 'nitin' | 'ashvini';
+/** Hospital / OPD details (owner-given 31 Dec 2026). Single source of truth. */
+export const clinic = {
+  hospital: 'Life Care Hospital',
+  addressLines: [
+    'Life Care Hospital',
+    'B 102/9, Priyadarshini Co-Operative Housing Society,',
+    'Sion Bandra Link Road, Dharavi,',
+    'Mumbai – 400017',
+  ],
+  addressOneLine:
+    'Life Care Hospital, B 102/9, Priyadarshini Co-Operative Housing Society, Sion Bandra Link Road, Dharavi, Mumbai – 400017',
+  mapsLink: 'https://share.google/V4HexLWz0x8guFAGU',
+  sundayNote: 'Sunday: by appointment only',
+  videoNote: 'Video consultation: daily 7:00 PM – 10:00 PM, by prior appointment',
+};
+
+export const opdTimings: Record<DoctorId, string> = {
+  nitin: 'Monday–Saturday, 7:00 PM – 10:00 PM',
+  ashvini: 'Monday–Saturday, 4:00 PM – 8:00 PM',
+};
+
 export type ConsultationType = 'video' | 'in-person';
 
 /**
@@ -76,6 +97,7 @@ export interface DoctorProfile {
   path: string;
   specialties: string[];
   fees: Record<ConsultationType, number>;
+  opd: string;
   schemaId: string;
 }
 
@@ -92,6 +114,7 @@ export const doctors: DoctorProfile[] = [
     path: '/doctors/dr-nitin-naikwade',
     specialties: ['Stroke & thrombectomy', 'Brain aneurysm', 'Neuroendovascular surgery', 'Brain haemorrhage', 'Complex spine'],
     fees: consultationFees.nitin,
+    opd: opdTimings.nitin,
     schemaId: `${SITE_URL}/#physician`,
   },
   {
@@ -106,6 +129,7 @@ export const doctors: DoctorProfile[] = [
     path: '/doctors/dr-ashvini-mahamuni',
     specialties: ['Cerebrovascular surgery', 'Epilepsy surgery', 'Pediatric neurosurgery', 'Microvascular neurosurgery'],
     fees: consultationFees.ashvini,
+    opd: opdTimings.ashvini,
     schemaId: `${SITE_URL}/#physician-ashvini`,
   },
 ];

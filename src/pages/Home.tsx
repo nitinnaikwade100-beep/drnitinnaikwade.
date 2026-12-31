@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck, ChevronDown, GraduationCap, Instagram, MonitorSmartphone, Phone, Video } from 'lucide-react';
-import { doctor, treatments, reels, expertiseAreas } from '../data/site';
+import { clinic, doctor, doctors, treatments, reels, expertiseAreas } from '../data/site';
 import { articles } from '../data/articles';
 import { SectionHeading, EmergencyBanner, CtaBand, ReelEmbed, FaqList, faqSchema, JsonLd, LinkedInCard } from '../components/layout';
 import { Reveal, VesselCanvas, HeroParallax, Marquee, PulseLine, CountUp } from '../components/effects';
@@ -19,7 +19,7 @@ const homeFaqs = [
   },
   {
     q: 'Where can I see Dr. Naikwade in person?',
-    a: 'In-person consultations at 360 Brain & Spine are in Mumbai, by prior appointment. Call or WhatsApp +91 98230 12307 to schedule. For emergencies such as stroke symptoms, call 112 or go to the nearest hospital immediately.',
+    a: 'In-person OPD is at Life Care Hospital, Sion Bandra Link Road, Dharavi, Mumbai – 400017. Dr. Ashvini Mahamuni: Monday–Saturday 4:00 PM – 8:00 PM. Dr. Nitin Naikwade: Monday–Saturday 7:00 PM – 10:00 PM. Sunday by appointment only. Call or WhatsApp +91 98230 12307 to schedule. For emergencies such as stroke symptoms, call 112 or go to the nearest hospital immediately.',
   },
   {
     q: 'What does "hybrid neurosurgeon" mean?',
@@ -316,8 +316,16 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-8">
           <Reveal delay={0}>
           <div>
-            <h3 className="text-xl font-semibold">360 Brain &amp; Spine — Mumbai</h3>
-            <p className="mt-2 text-muted">In-person consultations in Mumbai, by prior appointment. Hospital/clinic setup details will be announced here.</p>
+            <h3 className="text-xl font-semibold">360 Brain &amp; Spine — {clinic.hospital}, Sion</h3>
+            <address className="mt-2 text-muted not-italic">
+              {clinic.addressLines.map((line) => (
+                <span key={line} className="block">{line}</span>
+              ))}
+            </address>
+            <p className="mt-2 text-muted">OPD — Dr. Ashvini Mahamuni: {doctors[1].opd}. Dr. Nitin Naikwade: {doctors[0].opd}. {clinic.sundayNote}.</p>
+            <a href={clinic.mapsLink} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center font-semibold text-teal-dark hover:underline underline-offset-4 py-2.5 min-h-[48px]">
+              Get directions on Google Maps
+            </a>
           </div>
           </Reveal>
           <Reveal delay={100}>

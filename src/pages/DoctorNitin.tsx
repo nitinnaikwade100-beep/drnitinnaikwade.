@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { GraduationCap, Stethoscope, Video } from 'lucide-react';
-import { doctor, doctorById, expertiseAreas, formatFee } from '../data/site';
+import { clinic, doctor, doctorById, expertiseAreas, formatFee } from '../data/site';
 import { Breadcrumbs, CtaBand, SectionHeading, LinkedInCard } from '../components/layout';
 
 export default function DoctorNitin() {
@@ -74,8 +74,8 @@ export default function DoctorNitin() {
                   <div>
                     <p className="font-semibold text-navy-900">Consultations</p>
                     <p className="text-muted mt-1">
-                      In-person in Mumbai by prior appointment. Video consultation across India, daily 7–10 PM IST,
-                      by prior appointment.
+                      In-person OPD at {clinic.addressOneLine}. OPD timing: {doctorById('nitin').opd}.{' '}
+                      {clinic.sundayNote}. Video consultation across India, daily 7–10 PM IST, by prior appointment.
                     </p>
                     <p className="mt-3 font-semibold text-navy-900">
                       Video {formatFee(doctorById('nitin').fees.video)} · In-person{' '}

@@ -14,7 +14,7 @@ import {
   Phone,
   X,
 } from 'lucide-react';
-import { brand, doctor, doctors, navLinks, conditions, EMERGENCY_TEXT, DISCLAIMER, SITE_URL } from '../data/site';
+import { brand, clinic, doctor, doctors, navLinks, conditions, EMERGENCY_TEXT, DISCLAIMER, SITE_URL } from '../data/site';
 import { Reveal } from './effects';
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -390,9 +390,20 @@ export function Footer() {
             <li>
               <a href={`mailto:${doctor.email}`} className="inline-flex items-center min-h-[44px] py-2 hover:text-teal-300 break-all">{doctor.email}</a>
             </li>
-            <li>Mumbai, Maharashtra, India</li>
+            <li>
+              <address className="not-italic">
+                {clinic.addressLines.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+              </address>
+              <a href={clinic.mapsLink} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-[44px] py-2 font-semibold text-teal-300 hover:underline underline-offset-4">
+                Get directions
+              </a>
+            </li>
+            <li>OPD — Dr. Ashvini Mahamuni: {doctors[1].opd}</li>
+            <li>OPD — Dr. Nitin Naikwade: {doctors[0].opd}</li>
+            <li>{clinic.sundayNote}</li>
             <li>Video consultation: daily 7–10 PM IST, by prior appointment</li>
-            <li>In-person consultation in Mumbai, by prior appointment</li>
           </ul>
         </div>
       </div>
