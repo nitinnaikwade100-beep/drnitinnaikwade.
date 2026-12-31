@@ -13,6 +13,13 @@ const guides = [
     pdf: '/pituitary-guide-kit.pdf',
     image: '/pituitary-infographic.png',
   },
+  {
+    title: 'Migraine Guide',
+    subtitle: 'मायग्रेनची लक्षणं, ट्रिगर्स, अटॅकच्या वेळी काय करावं आणि नवीन उपचारांची माहिती.',
+    keywords: 'migraine मायग्रेन headache डोकेदुखी PACAP CGRP',
+    pdf: '/migraine-guide.pdf',
+    image: '/migraine-guide-cover.png',
+  },
 ];
 
 export default function GuideKit() {
