@@ -37,36 +37,37 @@ export default function GuideKit() {
   );
   return (
     <>
-      <section className="section">
-        <div className="container">
-          <Breadcrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Guide Kit' }]} />
+      <section className="py-10">
+        <div className="container mx-auto max-w-6xl px-4">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Guide Kit' }]} />
           <SectionHeading
-            eyebrow="Guide Kit"
-            title="Free patient guides (PDF)"
-            intro="मोफत पेशंट गाइड्स सोप्या मराठीत — Free patient guide kits in simple Marathi. Search, open and share the PDF."
+            eyebrow="Free PDF Guides"
+            title="Guide Kit — Patient Guides"
+            sub="डॉ. नितीन नाईकवाडे यांचे मोफत मार्गदर्शक PDF. शोधा, वाचा, डाउनलोड करा आणि शेअर करा."
           />
-          <div className="guide-search">
-            <Search size={18} aria-hidden="true" />
+          <div className="mx-auto mb-10 flex max-w-xl items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            <Search size={20} className="text-slate-400" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search guides — e.g. pituitary, migraine, मायग्रेन"
+              placeholder="Search guides… e.g. pituitary, migraine, मायग्रेन"
               aria-label="Search guides"
+              className="w-full bg-transparent outline-none"
             />
           </div>
           {shown.length === 0 ? (
-            <p className="guide-empty">No guides match “{query}”. Try another word.</p>
+            <p className="text-center text-slate-500">No guides match “{query}”. Try another word.</p>
           ) : (
-            <div className="guide-grid">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((g) => (
-                <article className="guide-card" key={g.title}>
-                  <img src={g.image} alt={`${g.title} cover`} loading="lazy" />
-                  <div className="guide-card-body">
-                    <h2>{g.title}</h2>
-                    <p>{g.subtitle}</p>
-                    <a className="btn btn-primary" href={g.pdf} target="_blank" rel="noreferrer">
-                      <FileText size={16} /> Open PDF
+                <article key={g.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <img src={g.image} alt={`${g.title} cover`} className="h-44 w-full object-cover" loading="lazy" />
+                  <div className="p-5">
+                    <h3 className="mb-1 text-lg font-semibold text-slate-900">{g.title}</h3>
+                    <p className="mb-4 text-sm text-slate-600">{g.subtitle}</p>
+                    <a className="btn btn-primary inline-flex items-center gap-2" href={g.pdf} target="_blank" rel="noreferrer">
+                      <FileText size={18} aria-hidden="true" /> Open PDF
                     </a>
                   </div>
                 </article>
